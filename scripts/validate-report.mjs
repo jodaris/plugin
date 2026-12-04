@@ -1,5 +1,5 @@
 // Reference check for a JODARIS security report. A project's own trusted CI decides what blocks.
-// node scripts/validate-report.mjs report.json [--commit SHA] [--max-age-hours N]
+// node scripts/validate-report.mjs report.json [--commit SHA] [--skill-digest DIGEST] [--max-age-hours N]
 // Shape is checked against the schema; this adds the rules a strict-output schema cannot hold.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -18,7 +18,7 @@ function shape(s, v, at, out) {
   }
   if (type(v) === 'array') v.forEach((x, i) => shape(s.items, x, `${at}[${i}]`, out));
 }
-export function validate(r, { commit, maxAgeHours, now = Date.now() } = {}) {
+export function validate(r, { commit, skillDigest, maxAgeHours, now = Date.now() } = {}) {
   const out = []; shape(schema, r, 'report', out); if (out.length) return out;
   const need = (ok, m) => ok || out.push(m);
   const sha = /^[0-9a-f]{40}([0-9a-f]{24})?$/, digest = /^sha256:[0-9a-f]{64}$/, text = v => typeof v === 'string' && v.trim() !== '';
@@ -26,6 +26,7 @@ export function validate(r, { commit, maxAgeHours, now = Date.now() } = {}) {
   for (const k of ['repository', 'runId', 'runAttempt', 'summary']) need(text(r[k]), k + ' is empty');
   need(sha.test(r.commit), 'commit'); need(/^(sha256:)?[0-9a-f]{64}$/.test(r.skillDigest), 'skillDigest');
   if (commit) need(r.commit === commit, 'commit does not match the expected revision');
+  if (skillDigest) need(r.skillDigest.replace(/^sha256:/, '') === skillDigest.replace(/^sha256:/, ''), 'skillDigest does not match the expected skill');
   need(text(r.scope.detail), 'scope.detail is empty');
   if (r.scope.kind === 'change-set') need(sha.test(r.scope.baseCommit ?? ''), 'change-set needs baseCommit');
   if (r.scope.kind === 'paths') need(r.scope.paths.length > 0, 'paths scope needs paths');
@@ -54,8 +55,8 @@ export function validate(r, { commit, maxAgeHours, now = Date.now() } = {}) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = process.argv.slice(2);
   // A flag with a missing or malformed value must fail, never skip its check.
-  for (const [n, re] of [['--commit', /^[0-9a-f]{40}([0-9a-f]{24})?$/], ['--max-age-hours', /^\d+(\.\d+)?$/]]) if (a.includes(n) && !re.test(a[a.indexOf(n) + 1] ?? '')) { console.error('invalid value for ' + n); process.exit(2); }
+  for (const [n, re] of [['--commit', /^[0-9a-f]{40}([0-9a-f]{24})?$/], ['--skill-digest', /^(sha256:)?[0-9a-f]{64}$/], ['--max-age-hours', /^\d+(\.\d+)?$/]]) if (a.includes(n) && !re.test(a[a.indexOf(n) + 1] ?? '')) { console.error('invalid value for ' + n); process.exit(2); }
   const opt = n => a.includes(n) ? a[a.indexOf(n) + 1] : undefined, age = opt('--max-age-hours');
-  let errs; try { errs = validate(JSON.parse(readFileSync(a[0], 'utf8')), { commit: opt('--commit'), maxAgeHours: age === undefined ? undefined : Number(age) }); } catch (e) { errs = ['unreadable report: ' + e.message]; }
+  let errs; try { errs = validate(JSON.parse(readFileSync(a[0], 'utf8')), { commit: opt('--commit'), skillDigest: opt('--skill-digest'), maxAgeHours: age === undefined ? undefined : Number(age) }); } catch (e) { errs = ['unreadable report: ' + e.message]; }
   errs.forEach(e => console.error('REJECT ' + e)); console.log(errs.length ? 'rejected' : 'accepted: well-formed and consistent (not a judgement of security)'); process.exit(errs.length ? 1 : 0);
 }

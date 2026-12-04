@@ -21,4 +21,4 @@ Respect reduced-motion preferences in CSS and the chosen library. Remove nonesse
 
 For a large animated/3D treatment, establish a static or reduced-cost fallback, lazy-load optional code/assets and inspect mobile performance. A WebGL scene must not be the sole way to access essential content or actions.
 
-Upstream API references: [Motion](https://github.com/motiondivision/motion), [GSAP](https://github.com/greensock/GSAP), [Lenis](https://github.com/darkroomengineering/lenis).
+For already selected libraries, consult their current API references. [Motion](https://motion.dev/docs/react) · [GSAP](https://gsap.com/docs/v3/) · [Lenis](https://www.npmjs.com/package/lenis)

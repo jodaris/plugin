@@ -15,4 +15,4 @@ Detect at the package that owns the changed file. Walk up from that file to the 
 | `src-tauri/`, `tauri.conf.json` | [Desktop](desktop.md), Tauri |
 | Model SDK, prompt files, vector store | [AI engineering](ai-engineering.md) |
 
-If evidence conflicts, say which signal you used. If the version matters and cannot be established, say so before relying on version-specific behaviour. No matching profile means using the general guidance, not the closest profile.
+If evidence conflicts, say which signal you used. If the version matters and cannot be established, say so before relying on version-specific behavior. No matching profile means using the general guidance, not the closest profile.

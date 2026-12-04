@@ -1,7 +1,9 @@
 {
   "name": "jodaris",
-  "version": "0.1.0-alpha.9",
+  "version": "0.1.0-alpha.15",
   "description": "Project-agnostic engineering, interface design and security skills for coding agents.",
+  "repository": "https://github.com/jodaris/plugin",
+  "homepage": "https://github.com/jodaris/plugin",
   "author": {
     "name": "JODARIS"
   },
@@ -17,5 +19,6 @@
     "electron",
     "tauri"
   ],
-  "displayName": "JODARIS"
+  "displayName": "JODARIS",
+  "icon": "./assets/icon.png"
 }

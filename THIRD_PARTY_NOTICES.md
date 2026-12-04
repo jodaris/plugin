@@ -16,3 +16,4 @@ JODARIS text is independently written. These projects informed it; naming them i
 - [emil-kowalski-skills](https://github.com/emilkowalski/skills) (MIT)
 - [vercel-agent-skills](https://github.com/vercel-labs/agent-skills) (MIT, declared without a licence file at the reviewed commit)
 - [apple-design-skill](https://github.com/dickwu/apple-design-skill) (MIT)
+- [anthropic-frontend-design](https://github.com/anthropics/skills) (Apache-2.0)

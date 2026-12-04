@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.1.0-alpha.15 — 2026-12-05
+
+- Make approved, existing graphs part of first-pass discovery. Document read-only boundaries, add paired graph evals, and prepare the company graph baseline for human review.
+
+## 0.1.0-alpha.14 — 2026-12-04
+
+- Document adoption and bind reports to an expected skill digest. Improve prerelease bundling and add listing metadata and a package icon.
+
+## 0.1.0-alpha.13 — 2026-12-04
+
+- Shorten runtime references and track upstream influences and deferred candidates. Check skill and reference size, runtime GitHub links and explicitly linked tool recommendations.
+
+## 0.1.0-alpha.12 — 2026-12-04
+
+- Clarify engineering, design and security handoffs in a shared workflow. Add focused review, project-neutral greenfield and design guidance, and cross-domain eval cases.
+
+## 0.1.0-alpha.11 — 2026-12-04
+
+- Bring framework-neutral secure implementation rules into routine engineering and add a generation eval for resource-scoped data access.
+
+## 0.1.0-alpha.10 — 2026-12-04
+
+- Add read-only repository CI, dependency-free schema checks and eval structure checks. Make affected eval permissions and graders explicit.
+
 ## 0.1.0-alpha.9 — 2026-12-04
 
 - Make Semgrep CE and Trivy explicit recommendations for applicable security reviews, with local availability checks and clear reporting of missing or unusable scanners.

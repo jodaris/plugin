@@ -11,4 +11,4 @@ Tested 2026-11-25 on macOS (Darwin 25.5.0). Blank or "not tested" means exactly 
 | Hooks, MCP | None shipped | None shipped |
 | Always-on cost | About 307 tokens (estimate by `claude plugin details`) | Not measured |
 
-Not tested: Claude Code desktop, Codex desktop, Windows, Linux, both public directories, minimum supported versions. `claude plugin validate --profile directory --strict` fails on one warning: no icon.
+The table records the historical install tests. On the `0.1.0-alpha.14` working tree, Claude Code 2.1.331 passed `claude plugin validate --profile directory --strict` with the packaged icon. Directory acceptance, current installed-plugin behavior, Claude Code desktop, Codex desktop, Windows, Linux and minimum supported versions remain unverified.

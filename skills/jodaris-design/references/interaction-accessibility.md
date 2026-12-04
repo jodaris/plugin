@@ -8,6 +8,8 @@ Use links for navigation and buttons for actions. Prefer native semantics and es
 
 Use comfortably sized hit areas; aim for 44 CSS pixels for touch controls where the layout permits. For dense interfaces, meet the project's accessibility target through appropriate size and spacing. Hover must not be the only way to discover information or operate an action. Provide keyboard and simple pointer alternatives to dragging or complex gestures.
 
+Where WCAG 2.2 AA applies, check pointer targets against its 24 by 24 CSS pixel minimum or document the applicable spacing, equivalent control, inline, user-agent or essential exception. [WCAG 2.2 Target Size](https://www.w3.org/TR/WCAG22/#target-size-minimum)
+
 ## Forms and feedback
 
 Group label, input, help and error together. Keep visible labels; placeholders are examples, not names. Choose appropriate input types and autocomplete. Support paste, password managers and ordinary browser editing. Preserve submitted values after recoverable errors.
@@ -15,6 +17,8 @@ Group label, input, help and error together. Keep visible labels; placeholders a
 Make validation specific and actionable. Associate errors with their fields and direct focus to a useful correction on failed submission. Announce important asynchronous status without repeatedly interrupting or moving focus. Avoid duplicate submission while a request is pending; keep its action understandable with a text label and a stable layout. Choose validation timing to suit the field and task rather than imposing one strategy everywhere.
 
 Model initial loading separately from refresh: retain useful data during refresh, distinguish an empty collection from no filter matches, and offer an appropriate recovery after failure. A destructive or costly action needs the project's confirmation or undo pattern. Design its explanation here; the underlying authorization decision belongs elsewhere.
+
+Use action labels that name the action. Explain what happened and how to recover in errors. Give empty states a relevant next step. Follow the product's tone and use consistent terms for the same action.
 
 ## Dialogs, menus and navigation
 

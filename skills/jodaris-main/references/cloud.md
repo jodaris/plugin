@@ -21,7 +21,7 @@ Read the project's infrastructure code and deployment policy first. Account layo
 - **Compute:** Lambda for short event work (check timeout, concurrency, cold start, connection pooling to databases); ECS/Fargate for long-running or streaming services (health checks, graceful stop, autoscaling signal).
 - **Storage and data:** S3 Block Public Access, with CloudFront origin access control for public assets. For DynamoDB, design from access patterns and use conditional writes; for RDS, plan connections, backups and upgrade windows.
 - **Messaging:** SQS visibility timeout longer than processing, partial-batch responses, a dead-letter queue with an alarm.
-- **Edge:** CloudFront with a managed certificate and WAF where warranted. Check cache keys before forwarding cookies or authorisation.
+- **Edge:** CloudFront with a managed certificate and WAF where warranted. Check cache keys before forwarding cookies or authorization.
 
 For Next.js hosting, also read [Next.js](nextjs.md).
 

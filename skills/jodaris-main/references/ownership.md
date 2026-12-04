@@ -8,10 +8,12 @@ One owner per workflow. Select it explicitly:
 
 Host permissions and instruction rules always apply. An installed framework is an available option, not a selection. If two providers are both declared for one workflow, ask which to use; do not run both.
 
+The host decides how global and repository instruction files apply. Use the declaration it resolves, and ask if competing declarations still leave the workflow owner unclear. An installed provider confers no authority by itself.
+
 | Workflow | JODARIS default | If another owner is selected |
 | --- | --- | --- |
 | Task process and tiers | `jodaris-main` | That framework sequences the work; JODARIS adds stack and domain standards only |
-| Behaviour rules | `jodaris-main` | Kept where they do not conflict |
+| Behavior rules | `jodaris-main` | Kept where they do not conflict |
 | Visual direction and critique | `jodaris-design` | The selected provider directs and critiques |
 | Design-system generation | Existing tokens or DESIGN.md first, then `jodaris-design` | The selected generator proposes; the project's system still wins |
 | Component APIs and registry | Local components, then official component docs | Official component tooling, when configured |

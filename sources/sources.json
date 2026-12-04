@@ -180,11 +180,15 @@
       },
       "behaviour": {
         "status": "partial",
-        "basis": "README at the pinned commit only; installer and code not inspected",
-        "telemetry": "Anonymous usage statistics; installer asks. Opt out: codegraph telemetry off, CODEGRAPH_TELEMETRY=0 or DO_NOT_TRACK=1."
+        "basis": "Pinned 1.6.4 installer, directory, CLI, MCP lifecycle, telemetry and updater source reviewed. Human sign-off pending. See docs/graph-tool-review-2026-12-05.md.",
+        "indexWrites": "Initialization writes the SQLite database and local state under .codegraph/ or the configured directory. CLI explore opens a valid database read-only. MCP writer ownership can trigger catch-up sync and start a watcher.",
+        "install": "Release installers download platform bundles and register a launcher. Agent setup can modify MCP config, instruction files and prompt or Git hooks.",
+        "network": "GitHub release endpoints for downloads and version checks. Usage telemetry can reach telemetry.getcodegraph.com/v1/events. Core parsing and graph storage are local.",
+        "telemetry": "DO_NOT_TRACK and CODEGRAPH_TELEMETRY override stored settings and the default-on behavior. Version checks also have CODEGRAPH_NO_UPDATE_CHECK. Skill preserves user settings.",
+        "reviewedConfiguration": "Read an existing approved project database via CLI explore, or via an already configured MCP service with approved synchronization behavior."
       },
-      "reviewed": "2026-11-25",
-      "reviewer": "implementation agent; human review pending"
+      "reviewed": "2026-12-05",
+      "reviewer": "source inspection by implementation agent; named human sign-off pending"
     },
     {
       "id": "playwright-cli",
@@ -618,13 +622,31 @@
       },
       "behaviour": {
         "status": "partial",
-        "basis": "README at the pinned commit only; installer and code not inspected",
-        "telemetry": "README states none.",
-        "network": "Code is parsed locally. Documents, PDFs and images go to the assistant's model or a configured provider; headless extraction picks a provider from whichever API key is set.",
-        "install": "Installers write per-platform agent files and can register PreToolUse hooks, git hooks or agent extensions.",
-        "recommendedConfiguration": "Use an existing graph read-only; review hooks and provider keys before any install."
+        "basis": "Pinned 0.9.119 installer, paths, graph build, CLI startup, query logger and provider source reviewed. Human sign-off pending. See docs/graph-tool-review-2026-12-05.md.",
+        "indexWrites": "Builds graphify-out/graph.json, reports and associated state, with a configurable output directory. Artifact reads avoid CLI setup side effects.",
+        "install": "Python package and dependencies. Agent setup can copy or refresh skill files and register tool hooks and instruction blocks. Separate Git hooks, watch and serve paths can run automatically after configuration.",
+        "network": "Code AST processing can be local. Semantic extraction passes text, PDF content or image input to the assistant or configured model service, which can be selected from available credentials. The reviewer must approve backend, corpus and handling.",
+        "telemetry": "No usage telemetry found in the reviewed query path. Actual pinned query logging is opt-in, unlike the README wording. CLI startup can refresh prior skill installs independently of logging. Skill preserves user settings.",
+        "reviewedConfiguration": "Read existing graph.json or GRAPH_REPORT.md in place with scope limits. CLI use requires an owner-reviewed read-only configuration. No extraction, export, install, hook or upgrade from the skill."
       },
-      "reviewed": "2026-11-25",
+      "reviewed": "2026-12-05",
+      "reviewer": "source inspection by implementation agent; named human sign-off pending"
+    },
+    {
+      "id": "anthropic-frontend-design",
+      "url": "https://github.com/anthropics/skills",
+      "commit": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+      "category": "adapted",
+      "use": "Product-specific visual rationale, typography and composition from skills/frontend-design. Guidance is independently written.",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "skills/frontend-design/LICENSE.txt",
+        "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-12-04",
       "reviewer": "implementation agent; human review pending"
     }
   ],
@@ -642,8 +664,102 @@
       "reason": "Compete for workflow ownership"
     },
     {
-      "name": "raptor, bla, headroom, OmniRoute, claude-mem, firecrawl MCP",
+      "name": "headroom, OmniRoute, claude-mem, firecrawl MCP",
       "reason": "Outside the v0 scope"
+    },
+    {
+      "name": "Raptor",
+      "reason": "Autonomous offensive research is outside the defensive review scope"
+    },
+    {
+      "name": "BLA",
+      "reason": "Specialist binary hardening is outside the portable application review baseline"
+    }
+  ],
+  "deferredWithoutPin": [
+    {
+      "name": "motiondivision/motion",
+      "reason": "Existing project library, no plugin engine selected"
+    },
+    {
+      "name": "greensock/gsap",
+      "reason": "Existing project library, no plugin engine selected"
+    },
+    {
+      "name": "darkroomengineering/lenis",
+      "reason": "Existing project library, no plugin scrolling dependency"
+    },
+    {
+      "name": "leonxlnx/taste-skill",
+      "reason": "Overlaps the selected design workflow"
+    },
+    {
+      "name": "tt-a1i/archify",
+      "reason": "Specialist diagram deliverable"
+    },
+    {
+      "name": "hugohe3/ppt-master",
+      "reason": "Specialist slide workflow"
+    },
+    {
+      "name": "cathrynlavery/diagram-design",
+      "reason": "Specialist diagram workflow"
+    },
+    {
+      "name": "img2threejs/img2threejs",
+      "reason": "Specialist 3D asset workflow"
+    },
+    {
+      "name": "davidhdev/react-bits",
+      "reason": "Component ecosystem selection belongs to the project"
+    },
+    {
+      "name": "21st-dev/codex-plugin",
+      "reason": "External component service requires separate review and selection"
+    },
+    {
+      "name": "anthropics/claude-plugins-official Security Guidance",
+      "reason": "Host-specific hook integration outside the inert package"
+    },
+    {
+      "name": "ayghri/i-have-adhd",
+      "reason": "Potential interaction preference for a separate opt-in evaluation"
+    },
+    {
+      "name": "addyosmani/agent-skills",
+      "reason": "Overlapping workflow provider pending comparison"
+    },
+    {
+      "name": "mattpocock/skills",
+      "reason": "Overlapping workflow provider pending comparison"
+    },
+    {
+      "name": "DietrichGebert/ponytail",
+      "reason": "Overlapping brevity guidance pending comparison"
+    },
+    {
+      "name": "JuliusBrussee/caveman",
+      "reason": "Overlapping brevity guidance pending comparison"
+    },
+    {
+      "name": "haydenschmitty/floorplan",
+      "reason": "Specialist visual artifact workflow"
+    },
+    {
+      "name": "google/elephant-goldfish-model",
+      "reason": "No verified adoption case or reviewed behavior"
+    },
+    {
+      "name": "Perplexity MCP",
+      "reason": "External service requires project authorization and behavior review"
+    },
+    {
+      "name": "Higgsfield MCP",
+      "reason": "External service requires project authorization and behavior review"
+    },
+    {
+      "name": "dylantarre/animation-principles",
+      "reason": "Existing motion guidance covers the core case. Revisit if an eval finds a gap"
     }
   ]
 }

@@ -6,9 +6,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = p => JSON.parse(readFileSync(join(root, p), 'utf8'));
-const { category, displayName, ...base } = read('packaging/plugin.meta.json');
+const { category, displayName, icon, longDescription, ...base } = read('packaging/plugin.meta.json');
 const j = o => JSON.stringify(o, null, 2) + '\n';
-const codexInterface = { displayName, shortDescription: base.description, longDescription: base.description, developerName: base.author.name, category, capabilities: [] };
+const codexInterface = { displayName, shortDescription: base.description, longDescription, developerName: base.author.name, category, capabilities: [], logo: icon, composerIcon: icon };
 const src = read('sources/sources.json');
 const by = c => src.entries.filter(e => e.category === c);
 const bundled = by('bundled');
@@ -26,7 +26,7 @@ ${by('adapted').map(e => `- [${e.id}](${e.url}) (${e.license.spdx}${e.license.fi
 `;
 const out = {
   'plugin.json': j({ $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json', ...base, extensions: { 'com.openai': { interface: codexInterface } } }),
-  '.claude-plugin/plugin.json': j({ ...base, displayName }),
+  '.claude-plugin/plugin.json': j({ ...base, displayName, icon }),
   '.claude-plugin/marketplace.json': j({ name: 'jodaris', owner: base.author, description: base.description, plugins: [{ name: base.name, source: './', description: base.description, category }] }),
   '.agents/plugins/marketplace.json': j({ name: 'jodaris', interface: { displayName }, plugins: [{ name: base.name, source: { source: 'local', path: './' }, policy: { installation: 'AVAILABLE', authentication: 'ON_INSTALL' }, category }] }),
   'THIRD_PARTY_NOTICES.md': notices,

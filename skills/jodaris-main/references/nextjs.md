@@ -5,7 +5,7 @@ Check the resolved `next` version, router (`app/` or `pages/`) and `next.config.
 ## Application code
 
 - Keep components on the server by default. Place client boundaries at the interaction, and pass only serialisable, minimal data across them.
-- Treat every server action and route handler as a public endpoint. Validate input and check authentication and resource authorisation inside it, or in a server-only data access layer it calls. A page, layout or proxy check does not protect them.
+- Treat every server action and route handler as a public endpoint. Validate input and check authentication and resource authorization inside it, or in a server-only data access layer it calls. A page, layout or proxy check does not protect them.
 - Return the fields the caller needs, not whole records. Mark secret-bearing modules `server-only`.
 - `NEXT_PUBLIC_` values are inlined at build time and visible to everyone. Read server values at request time when one image serves several environments.
 - State the caching intent for each data source: lifetime, invalidation trigger and whether it varies by user. Never place per-user data in a shared cache.

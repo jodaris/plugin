@@ -21,19 +21,11 @@ Inspect screenshots of the affected states. Where the offset or gap is ambiguous
 
 Apply the alignment, grouping and adaptability principles through the project's own design system. For Apple platforms, also follow the applicable system margins, safe areas and Dynamic Type guidance. [Apple HIG layout](https://developer.apple.com/design/human-interface-guidelines/layout)
 
+For web work, verify the project's approved performance budget when the change can affect it. For a budget based on Core Web Vitals, record the relevant LCP, INP or CLS and the route and conditions measured. Label synthetic measurements separately from field data and state which budget checks could not be verified.
+
 ## Playwright and axe
 
-For a JavaScript project needing repeatable browser verification, `@playwright/test` supplies the runner and Playwright CLI; `@axe-core/playwright` adds automated accessibility scans. Declare them in the development dependencies of each package/application that directly runs or imports them. Do not rely on another workspace's transitive installation. Browser binaries are a separate environment prerequisite.
-
-From that package's directory, using its package manager:
-
-```bash
-pnpm exec playwright --version
-pnpm exec playwright install chromium
-pnpm exec playwright test --config playwright.config.ts
-```
-
-Run the last command only when an appropriate config and tests exist; installation does not create them. Reuse an existing local app server/base URL or configure a deliberate test server. A shared UI package needs a real fixture host or consuming app; installing a runner alone does not make components browser-renderable.
+When a project has selected Playwright and axe, use its installed versions and test commands. Confirm the app server, test configuration and browser binary. A shared UI package needs a fixture host or consuming app. Use the project's package manager and current official instructions for authorized setup.
 
 Example assertion inside a test, after navigating to and opening the intended surface:
 

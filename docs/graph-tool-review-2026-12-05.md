@@ -1,0 +1,33 @@
+# CodeGraph and Graphify behavior review
+
+Date — 5 December 2026  
+Review state — source inspection complete for the paths below. Human sign-off and license review pending.
+
+The recommendation under review is limited to querying an existing, explicitly approved project graph. Installation, agent registration, indexing, synchronization, remote serving and semantic extraction are separate operator decisions. Both source-register entries remain `partial` while sign-off is pending.
+
+## CodeGraph
+
+- **Pinned source.** `73c6cff66e525a92bff65675b6b0c46687e91ef1`, package `1.6.4`. The MIT license SHA-256 matches the existing register. [Pinned manifest and source](https://github.com/colbymchenry/codegraph/tree/73c6cff66e525a92bff65675b6b0c46687e91ef1)
+- **Detection and data.** The default database is `.codegraph/codegraph.db`. A directory or installed client alone does not establish a usable database. The loader validates the schema and recognizes configured index-directory overrides. Indexing writes the SQLite database and associated state in that directory. Initialization can also write its local ignore file. [Index discovery and initialization](https://github.com/colbymchenry/codegraph/blob/73c6cff66e525a92bff65675b6b0c46687e91ef1/src/directory.ts)
+- **Query versus writer.** The pinned CLI `codegraph explore` resolves an initialized project and opens it read-only. The MCP project lifecycle can acquire writer ownership, synchronize and start a watcher. Use a project-approved MCP configuration where that behavior is authorized. Use the approved read-only CLI path when synchronization is outside scope. [CLI](https://github.com/colbymchenry/codegraph/blob/73c6cff66e525a92bff65675b6b0c46687e91ef1/src/bin/codegraph.ts) · [MCP lifecycle](https://github.com/colbymchenry/codegraph/blob/73c6cff66e525a92bff65675b6b0c46687e91ef1/src/mcp/project-lifecycle.ts)
+- **Setup side effects.** POSIX and Windows installers fetch GitHub release bundles. POSIX installs versioned binaries under the tool directory and links the launcher. Agent setup can write MCP configuration and instruction files, and configured synchronization and prompt hooks can add background or automatic behavior. These operations belong to the operator. [Installer](https://github.com/colbymchenry/codegraph/blob/73c6cff66e525a92bff65675b6b0c46687e91ef1/install.sh) · [Agent setup code](https://github.com/colbymchenry/codegraph/tree/73c6cff66e525a92bff65675b6b0c46687e91ef1/src/installer) · [Git hooks](https://github.com/colbymchenry/codegraph/blob/73c6cff66e525a92bff65675b6b0c46687e91ef1/src/sync/git-hooks.ts)
+- **Network and settings.** The installed graph workflow uses local parsing and SQLite. The telemetry client can send usage events to `telemetry.getcodegraph.com`. Its effective setting comes from `DO_NOT_TRACK`, `CODEGRAPH_TELEMETRY`, stored configuration or the default. Automatic release checks use GitHub and have a separate opt-out. The owner approves the settings and the agent preserves them. [Telemetry implementation](https://github.com/colbymchenry/codegraph/blob/73c6cff66e525a92bff65675b6b0c46687e91ef1/src/telemetry/index.ts) · [Update checks](https://github.com/colbymchenry/codegraph/blob/73c6cff66e525a92bff65675b6b0c46687e91ef1/src/upgrade/update-check.ts)
+
+## Graphify
+
+- **Pinned source.** `14f35e381cab8d0ae10824a336114a907c288146`, package `0.9.119`. Both license hashes match the register. The NOTICE identifies Apache-2.0 licensing and earlier MIT contributions. [Pinned source and notices](https://github.com/Graphify-Labs/graphify/tree/14f35e381cab8d0ae10824a336114a907c288146)
+- **Detection and data.** The default graph is `graphify-out/graph.json`, with a possible `GRAPH_REPORT.md` in that directory. `GRAPHIFY_OUT` can select a different output root. Build and export paths write the graph, reports and related cache or export files. Use scoped reads of existing graph data for the default JODARIS path. [Paths](https://github.com/Graphify-Labs/graphify/blob/14f35e381cab8d0ae10824a336114a907c288146/graphify/paths.py) · [Graph build](https://github.com/Graphify-Labs/graphify/blob/14f35e381cab8d0ae10824a336114a907c288146/graphify/build.py)
+- **Read-only caveat.** The CLI can refresh previously installed user skills at startup. The pinned `querylog.py` makes query logs opt-in and permits storing full responses when explicitly configured. That differs from the pinned README's blanket description of query logging. Read `graph.json` or the report without starting the CLI, or use an owner-reviewed read-only wrapper. [CLI startup](https://github.com/Graphify-Labs/graphify/blob/14f35e381cab8d0ae10824a336114a907c288146/graphify/__main__.py) · [Query logger](https://github.com/Graphify-Labs/graphify/blob/14f35e381cab8d0ae10824a336114a907c288146/graphify/querylog.py)
+- **Setup effects.** Distribution uses the Python package and its dependencies. Agent setup may write skills, instruction files and tool hooks. Separate commands register Git hooks, watch projects or run a server. Those commands are outside the read-only scope. [Agent installers](https://github.com/Graphify-Labs/graphify/blob/14f35e381cab8d0ae10824a336114a907c288146/graphify/install.py) · [CLI commands](https://github.com/Graphify-Labs/graphify/blob/14f35e381cab8d0ae10824a336114a907c288146/graphify/__main__.py)
+- **Provider boundary.** Code parsing can run locally. Semantic extraction can pass document or PDF text, image bytes or file references to the assistant or a configured external service. Headless mode may select a backend from available credentials or settings. Reviewed destinations include Anthropic, Gemini, OpenAI, Kimi, DeepSeek, Azure, Bedrock and configured local or remote Ollama endpoints. The owner approves corpus, backend, residency and retention before extraction. [Provider and input handling](https://github.com/Graphify-Labs/graphify/blob/14f35e381cab8d0ae10824a336114a907c288146/graphify/llm.py)
+
+## Sign-off record
+
+| Decision | Status |
+| --- | --- |
+| Approve the reviewed CodeGraph revision, local CLI and any MCP synchronization policy | Pending named human reviewer |
+| Approve the reviewed Graphify revision and artifact-only read path | Pending named human reviewer |
+| Confirm privacy settings, graph storage and any optional external extraction policy | Pending named human reviewer |
+| Confirm license attribution and verify the actual developer installation versions | Pending named human reviewer |
+
+At review time the local tool installations were CodeGraph `1.6.3` and Graphify `0.9.34`. Static review applies to the pins above. It does not establish behavioral equivalence with either older installation.

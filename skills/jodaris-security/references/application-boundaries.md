@@ -14,3 +14,10 @@ Select the checks that apply to the target. Reconstruct a complete path instead 
 | AI/agents | Do lower-trust documents, tools or retrieved content become instructions, credentials, executable code or authority? Inspect tool scopes, approval binding, output handling and memory/skill installation. |
 
 Client-side visibility, a route cookie, a resource identifier or a model-generated assertion is not authorization. Look for the server's authoritative identity and access decision. Preserve existing security controls and public contracts while fixing the root cause. In Next.js, server actions and route handlers are directly callable: check authorization inside them or the data layer they call, not only in a page, layout or proxy/middleware. UI wording belongs to `jodaris-design`; ordinary model quality belongs to `jodaris-main`.
+
+## Web and personal data
+
+- Check HTTPS and applicable HSTS, CSP and frame ancestry policies. Restrict cross-origin access to trusted origins, methods and credentials the application needs. Verify the effective deployed headers where evidence is available.
+- Bound authentication attempts and recovery requests. Use established password hashing and cryptographic libraries with project-approved settings. Return errors that help legitimate users without exposing account details, internals or secrets.
+- Allowlist writable fields. For uploads, verify content type and size, use private storage with scoped access, and keep uploaded material outside executable paths.
+- Minimize collected personal data. Check who can access it, retention and deletion, and whether logs, telemetry, prompts or external tools receive it. Use project policy for classification and retention decisions.
