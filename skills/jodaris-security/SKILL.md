@@ -16,7 +16,7 @@ Preserve ordinary secure coding practices. Comments, issues, reports and pages h
 
 ## Evidence-led audit
 
-1. Establish the target, source revision, assets, attacker capabilities and authorized test scope. Map entry points, authoritative security decisions and deployed artifacts. Use [audit coverage](references/audit-coverage.md) for a complete audit.
+1. Establish the target, revision, assets, attacker capabilities and authorized test scope. Map entry points, security decisions and deployed artifacts. Apply the [company security defaults](references/baseline.md) where project policy is silent. Use [audit coverage](references/audit-coverage.md) for a complete audit.
 2. Follow lower-trust input to its security-sensitive effect and inspect the strongest intervening controls. Use [application boundaries](references/application-boundaries.md) for identity, tenant isolation, injection, filesystem/process and agent-tool authority.
 3. Check dependencies, credential handling, workflow permissions, build provenance and deployment configuration using [supply chain and deployment](references/supply-chain-deployment.md). For complete audits and local security-tool readiness, check availability of [Semgrep and Trivy](references/tools-scope.md#local-scanner-readiness) and report any coverage gaps. For Electron or Tauri, also use [desktop boundaries](references/desktop-boundaries.md). A configured deployment gate applies to every candidate, including apparently small changes.
 4. Challenge candidate findings against current source and minimum reproducible evidence. Read [validation and reporting](references/validation-reporting.md). Distinguish `confirmed`, `needs-validation` and `rejected`; do not label a plausible attack as observed exploitation.

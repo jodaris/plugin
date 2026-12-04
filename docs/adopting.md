@@ -1,6 +1,6 @@
 # Adopting JODARIS
 
-JODARIS supplies engineering, design and security guidance. Projects keep their own technology choices, design system and release policy. Install a reviewed Git reference. Use an existing tag or commit when the team needs a fixed version.
+JODARIS supplies engineering, design and security defaults wherever project policy is silent. Projects keep their own technology choices, design system and release policy. Pin a reviewed Git reference. Use a published tag or the full commit SHA.
 
 ## Install from GitHub
 
@@ -46,11 +46,11 @@ Keep company stack choices, branding, access requirements and release thresholds
 
 ## Prepare project graphs
 
-The [JODARIS company baseline](company-baseline.md) expects both a CodeGraph index and a Graphify graph for every adopting company project. A human reviewer approves the pinned versions, allowed query paths and privacy settings before the team provisions them. See the [behavior review](graph-tool-review-2026-12-05.md).
+The [JODARIS company baseline](company-baseline.md) requires CodeGraph for every adopting company project. Graphify is recommended only for large repositories where package, service or documentation relationships justify a second graph. A human reviewer approves revisions, allowed query routes, and privacy settings before the team provisions them. [Behavior review](graph-tool-review-2026-12-05.md)
 
-1. The project owner provisions the approved tools through the team's package workflow and reviews any optional hooks or agent integration separately. Record each installed version and the graph root in the project instructions.
+1. The project owner provisions the approved tools through the team's package workflow and reviews any optional hooks or agent integration separately. Record each version, approved route and graph root in the project instructions. For CodeGraph MCP, confirm the scope of background synchronization. For Graphify, record the corpus root and preferred output root.
 2. The owner creates the CodeGraph index in the intended checkout. The reviewed CLI exposes `codegraph init --local-only` for an operator-run local index. Check `.codegraph/codegraph.db` and verify a known caller with an approved query.
-3. The owner generates Graphify output for the approved corpus and checks `graphify-out/graph.json` or the configured alternative. Start with code-only extraction. Document extraction and its backend require separate authorization. Agents use existing artifacts read-only.
+3. If Graphify is appropriate, the owner generates output for the approved corpus and checks `graphify-out/graph.json` or the configured alternative. Start with code-only extraction. Document extraction and its backend require separate authorization for content and cost. Agents query existing artifacts read-only.
 4. Keep generated graphs local unless sharing is approved. Use project ignore rules for generated output and configure corpus exclusions before indexing. Preserve existing telemetry and query logging settings until the owner chooses a policy.
 
 ```gitignore

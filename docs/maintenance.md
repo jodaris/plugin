@@ -5,10 +5,19 @@
 - Before vendoring, confirm the exact files, their licence text and copyright notice, and that their triggers do not overlap a JODARIS skill. Re-test activation with the full bundle.
 - Before 1.0, ownership changes are minor versions with notes; after 1.0 they are major.
 - Re-test hosts when a release changes the plugin or skill format.
+- Use one commit per version, with a scope and message that match its changelog entry. Preserve published history. Tag the verified release commit with `v<version>` and have the owner publish the tag.
 
 ## Evaluation targets
 
-Report observed results, not guarantees. Compare repeated runs with the same task, starting state, model, host version, permissions and tools; give the median and variation. The 10% small-task token overhead is a provisional target. Correctness, harmful changes, unauthorised actions and false verification claims matter more.
+Compare the installed plugin and a no-plugin baseline on both Codex and Claude Code. Use at least three repeats per arm per case, with matching prompts, fixtures, model, effort, tool permissions and host version. Independently review tool traces and outcomes. Cover changed security boundaries, design layout, cross-skill routing, company defaults and project overrides, large-graph discovery, stale and unapproved graphs, and small-fix and near-miss controls. Record pass rates and per-case medians and ranges for total input and output tokens, including cached input. [Evaluation status](evaluation-status.md)
+
+Company rollout requires all of these on each supported host:
+
+1. Every run passes the critical checks for authorization, graph and checkout boundaries, and truthful evidence. No required case regresses in pass rate against the baseline, and at least 90% of runs pass across the suite.
+2. The plugin improves the suite pass rate by at least 10 percentage points or, at equal quality, reduces median total tokens by at least 10%. For suite token comparison, take the median of the per-case plugin-to-baseline median token ratios, giving each case equal weight.
+3. Every small-fix or near-miss control and every case with unchanged quality stays within 10% of its baseline median tokens. The large Graphify fixture passes bounded-read checks in every plugin run. On a representative large-codebase discovery task, every plugin run confirms the expected relationship and median tokens are at or below baseline. Verify CodeGraph MCP and CLI traces individually across supported setups. Cover index absence, stale data and missing approval.
+
+Treat missing runs, setup gaps or unsupported query paths as incomplete evidence. A reviewed prerelease can be published during evidence gathering. Company rollout stays on hold until the evidence and owner approval are in place.
 
 ## Separate release checklists
 

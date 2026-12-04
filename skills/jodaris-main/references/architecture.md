@@ -9,7 +9,7 @@ For Deep work, write a page or less: the problem and constraints, the current st
 ## Modules and APIs
 
 - First trace the affected module boundaries, callers, public exports and domain invariants, and name the existing owner of each responsibility. Place the change in the lowest suitable layer, keep the dependency direction, and reuse an established contract before adding a parallel one.
-- Use an approved, existing CodeGraph index for callers and impact, and read an existing Graphify graph for module and document relationships. Confirm the relevant paths in current source.
+- Use the [approved CodeGraph index](integrations.md#existing-graphs) for callers and impact. For relevant module and document relationships, query existing [Graphify artifacts](graphify-artifacts.md) with bounded output. Confirm paths against current source.
 - Put behavior with the data it protects. A module should hide a decision likely to change.
 - Prefer a small, deep interface to many pass-through layers. Add an abstraction when a second real use exists.
 - Make invalid states hard to represent. Validate at trust and process boundaries, then pass typed values inward.

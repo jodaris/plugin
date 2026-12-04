@@ -14,7 +14,7 @@ Own task flows, hierarchy, visual tokens, responsive layout, accessibility and i
 
 ## Design workflow
 
-1. Establish the primary user task, audience, real content and success condition. Inspect the affected screen, existing design documentation, tokens, components and installed stack. A targeted fix should stay targeted.
+1. Establish the user task, audience, real content and success condition. Inspect the affected screen, design rules, tokens and components. Apply the [company design defaults](references/baseline.md) where project policy is silent. Keep targeted fixes scoped.
 2. For a new visual direction, choose a coherent hierarchy, typography, density, color and imagery treatment grounded in the product. For an established product, extend its language. Read [visual direction](references/visual-direction.md) when making these choices.
 3. Specify the primary path and the relevant loading, empty, error, success, disabled and permission states. Preserve drafts through recoverable failures. Use [interaction and accessibility](references/interaction-accessibility.md) for forms, navigation, dialogs, tables or localization.
 4. Implement through existing primitives and public component APIs. For React or shadcn projects, read [React and component integration](references/react-components.md); for Electron or Tauri windows, read [desktop conventions](references/desktop.md). Detect these in the package being changed. Component API redesign remains a separate deliverable of `jodaris-main`.

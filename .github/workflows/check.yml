@@ -22,7 +22,7 @@ jobs:
         run: |
           node scripts/build.mjs --check
           node scripts/check.mjs
-      - name: Check report schema and validator
+      - name: Run offline regression tests
         run: node --test tests/*.test.mjs
       - name: Check shell fixtures
         run: |
