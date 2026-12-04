@@ -1,0 +1,21 @@
+{
+  "name": "jodaris",
+  "version": "0.1.0-alpha.9",
+  "description": "Project-agnostic engineering, interface design and security skills for coding agents.",
+  "author": {
+    "name": "JODARIS"
+  },
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "architecture",
+    "design",
+    "accessibility",
+    "security",
+    "nextjs",
+    "aws",
+    "electron",
+    "tauri"
+  ],
+  "displayName": "JODARIS"
+}

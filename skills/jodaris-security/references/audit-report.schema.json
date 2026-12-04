@@ -1,0 +1,395 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JODARIS security audit report v2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 2,
+      "type": "integer"
+    },
+    "phase": {
+      "enum": [
+        "audit",
+        "verification"
+      ],
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "commit": {
+      "type": "string",
+      "description": "Full 40- or 64-character revision."
+    },
+    "skillDigest": {
+      "type": "string"
+    },
+    "runId": {
+      "type": "string"
+    },
+    "runAttempt": {
+      "type": "string"
+    },
+    "complete": {
+      "type": "boolean"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "repository",
+            "change-set",
+            "paths",
+            "artifact",
+            "test-environment"
+          ],
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "baseCommit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "target": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "target",
+              "reason"
+            ]
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "detail",
+        "baseCommit",
+        "paths",
+        "exclusions"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "digest"
+        ]
+      }
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed",
+              "skipped"
+            ],
+            "type": "string"
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rulesVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rulesDate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "configDigest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exitCode": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "version",
+          "rulesVersion",
+          "rulesDate",
+          "configDigest",
+          "exitCode",
+          "errors",
+          "detail"
+        ]
+      },
+      "description": "Security scanners and analysers run or attempted, such as Trivy or Semgrep. Not the host agent's own file reading or shell. Empty when none ran. A completed tool needs version and exitCode; a failed one needs an error; a skipped one needs detail. Any tool not completed also needs an entry in gaps."
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Coverage limits, including surfaces not inspected and tools that failed or were skipped."
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "generatedAt": {
+          "type": "string"
+        },
+        "expiresAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "generatedAt",
+        "expiresAt"
+      ],
+      "description": "generatedAt and expiresAt are ISO 8601 date-times with a time zone."
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "independence": {
+          "enum": [
+            "same-context",
+            "fresh-context",
+            "human",
+            "none"
+          ],
+          "type": "string"
+        },
+        "detail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "independence",
+        "detail"
+      ]
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "enum": [
+              "identity-access",
+              "input-output",
+              "secrets-supply-chain",
+              "deployment",
+              "availability",
+              "ai-agents"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "reviewed",
+              "not-applicable",
+              "blocked"
+            ],
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "line",
+                "detail"
+              ]
+            }
+          }
+        },
+        "required": [
+          "category",
+          "status",
+          "detail",
+          "evidence"
+        ]
+      },
+      "description": "Each of the six categories exactly once. reviewed needs evidence; blocked means complete is false."
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "confirmed",
+              "needs-validation",
+              "rejected"
+            ],
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low",
+              "informational",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "remediation": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "line",
+                "detail"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "verdict",
+          "severity",
+          "explanation",
+          "remediation",
+          "evidence"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "phase",
+    "repository",
+    "commit",
+    "skillDigest",
+    "runId",
+    "runAttempt",
+    "complete",
+    "summary",
+    "scope",
+    "artifacts",
+    "tools",
+    "gaps",
+    "evidence",
+    "review",
+    "coverage",
+    "findings"
+  ]
+}

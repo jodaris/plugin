@@ -1,0 +1,649 @@
+{
+  "schema": 1,
+  "generated": "2026-11-25",
+  "policy": "category: bundled | adapted | optional | alternative | deferred | excluded. Only 'bundled' entries ship upstream material; v0 has none. An entry whose behaviour status is not 'complete' is listed, not recommended. license.file null means no licence text was found at the pinned commit. Identification is by text match and a SHA-256 of the licence file; it is not legal advice.",
+  "entries": [
+    {
+      "id": "karpathy-guidelines",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+      "category": "adapted",
+      "use": "General ideas (think first, simplicity, surgical edits, verifiable goals) restated in jodaris-main working rules",
+      "license": {
+        "spdx": "MIT",
+        "file": null,
+        "sha256": null,
+        "evidence": "README License section and .claude-plugin/plugin.json say MIT; no licence file or copyright notice found at the root"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "cloudflare-security-audit",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "category": "adapted",
+      "use": "Coverage-led audit, challenge of candidates and structured evidence, restated in jodaris-security; also an alternative",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "e598e694aa506650c7192d5ea3be0e50aca0d356ea00551c53429f0b01eb6391"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "strix",
+      "url": "https://github.com/usestrix/strix",
+      "commit": "935f82350782cdf15d70cbcb3e6d7e48f49071c2",
+      "category": "adapted",
+      "use": "Reproducibility and impact-validation method; the tool itself is an optional, authorised-scope integration",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "7db9697134251e314bd8d39257fe170c98b3e2ad9b2ed67e97acaf9613e7b9e3"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "8db36338810d0942567b97ce439affd1619fcf31",
+      "category": "adapted",
+      "use": "Product context and state review ideas; also an alternative",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "738f69dfa83db5c347c678fb9d90e560877059f0de93a327c39001bff92dc014"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending",
+      "note": "Not bundling is a packaging choice. Per-entry metadata must be checked before any dataset is bundled."
+    },
+    {
+      "id": "impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "category": "adapted",
+      "use": "Critique and refinement ideas; also an alternative",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "02bb8c3b4e70190e3986c0404ad2fd8d639b4f534252d82379cc1b502b6d1812"
+      },
+      "behaviour": {
+        "status": "partial",
+        "basis": "README at the pinned commit only; installer and code not inspected",
+        "telemetry": "Documented as on by default: records which visual directions were shown and picked. Opt out: `npx impeccable telemetry off`, DO_NOT_TRACK=1 or \"telemetry\": false in .impeccable/config.json. The catalog request to impeccable.style still happens.",
+        "permissions": "Live-mode Apply, when no chat session is polling, runs codex or claude with approvals and sandboxing off and the environment inherited. IMPECCABLE_LIVE_COPY_AGENT=chat keeps it in chat; off disables it.",
+        "install": "Installer offers an edit-time design hook.",
+        "recommendedConfiguration": "Not recommended until code review; if used, IMPECCABLE_LIVE_COPY_AGENT=off or chat."
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "emil-kowalski-skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "category": "adapted",
+      "use": "Interaction and motion ideas, plus typography and text scaling from skills/apple-design, restated in jodaris-design",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "vercel-agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "category": "adapted",
+      "use": "Web interface and React ideas; vendoring candidate, deferred",
+      "license": {
+        "spdx": "MIT",
+        "file": null,
+        "sha256": null,
+        "evidence": "README License section says MIT; react-best-practices and composition-patterns SKILL.md say license: MIT; web-design-guidelines SKILL.md carries no license field; no licence file or copyright notice found at the root or in those skills"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending",
+      "note": "Do not vendor until upstream publishes a licence text with a copyright notice, or the notice question is otherwise resolved."
+    },
+    {
+      "id": "superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "category": "alternative",
+      "use": "Workflow framework, used only when explicitly selected",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400"
+      },
+      "behaviour": {
+        "status": "partial",
+        "basis": "README at the pinned commit only; installer and code not inspected",
+        "telemetry": "The optional visual companion loads a logo from the maintainer's site, reporting the version. Opt out: SUPERPOWERS_DISABLE_TELEMETRY, DISABLE_TELEMETRY or CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC."
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "context7",
+      "url": "https://github.com/upstash/context7",
+      "commit": "d0f2ef972852848904c23ac27a0b8e14254e3360",
+      "category": "optional",
+      "use": "Library documentation",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "85cfb556dc2b22b55d2565674fcdaac82f3f2f6b7a928d27003132721bb6736c"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "codegraph",
+      "url": "https://github.com/colbymchenry/codegraph",
+      "commit": "73c6cff66e525a92bff65675b6b0c46687e91ef1",
+      "category": "optional",
+      "use": "Symbol and impact lookup",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "e6d98f98c666bebe065ac2492a0a19232cc318d4d67bac3ca42ffb77bacc8809"
+      },
+      "behaviour": {
+        "status": "partial",
+        "basis": "README at the pinned commit only; installer and code not inspected",
+        "telemetry": "Anonymous usage statistics; installer asks. Opt out: codegraph telemetry off, CODEGRAPH_TELEMETRY=0 or DO_NOT_TRACK=1."
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "playwright-cli",
+      "url": "https://github.com/microsoft/playwright-cli",
+      "commit": "dc5f4d5616ab5a28ded12fd7101a4d49bd59a820",
+      "category": "optional",
+      "use": "Agent-driven browser",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "commit": "b0e0b7b555e637cc8c0ce94dd98c3be153861333",
+      "category": "optional",
+      "use": "Repeatable browser tests; Electron end to end",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "45873d00a0dd243596deb4aa23b2493b3d1f0671921bf2538ea431d7380220eb"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "axe-core-npm",
+      "url": "https://github.com/dequelabs/axe-core-npm",
+      "commit": "ff3a772dac499478fb0c312c8dbeaceb3dd31562",
+      "category": "optional",
+      "use": "Automated accessibility scans",
+      "license": {
+        "spdx": "MPL-2.0",
+        "file": "LICENSE",
+        "sha256": "812e9d96e900a093ae4d1d3f22c5f82f568a0a0461c3007a99d00573d41c5461"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "commit": "7fcebb2b0392bb623ee50383a8e1ef680975b4aa",
+      "category": "optional",
+      "use": "Browser performance and console",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "behaviour": {
+        "status": "partial",
+        "basis": "README at the pinned commit only; installer and code not inspected",
+        "telemetry": "Usage statistics on by default. Opt out: --no-usage-statistics or CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS."
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "next-devtools-mcp",
+      "url": "https://github.com/vercel/next-devtools-mcp",
+      "commit": "1e8dcfa4789777901144b5d9710137f0eff72036",
+      "category": "optional",
+      "use": "Running Next.js state",
+      "license": {
+        "spdx": "MIT",
+        "file": null,
+        "sha256": null,
+        "evidence": "package.json license field and README License section say MIT; no licence file found at the root"
+      },
+      "behaviour": {
+        "status": "partial",
+        "basis": "README at the pinned commit only; installer and code not inspected",
+        "telemetry": "Anonymous usage telemetry. Opt out: NEXT_TELEMETRY_DISABLED=1.",
+        "install": "Writes ~/.next-devtools-mcp/ (telemetry id, salt, debug log)."
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "shadcn",
+      "url": "https://github.com/shadcn-ui/ui",
+      "commit": "055aa6b7837b1808456a24beb4c97a677864aa82",
+      "category": "optional",
+      "use": "Component tooling, official skill and MCP",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE.md",
+        "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "aws-agent-toolkit",
+      "url": "https://github.com/aws/agent-toolkit-for-aws",
+      "commit": "24b0e244c91ab0c64fb3202b568236e1ec6430ad",
+      "category": "optional",
+      "use": "AWS operations and documentation",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "aws-mcp",
+      "url": "https://github.com/awslabs/mcp",
+      "commit": "a760620171c17f7c5c08fcfefbc9b0747727cd6a",
+      "category": "optional",
+      "use": "AWS MCP servers",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "azure-mcp",
+      "url": "https://github.com/microsoft/mcp",
+      "commit": "6dd224f9fcb0623d2b632c32af4969103996170f",
+      "category": "deferred",
+      "use": "Azure; until a project needs it",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "8a5d8efb70942e65032f930c761d097feeb41a7517ebd04c9d2e4ec3764071c5"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "gcloud-mcp",
+      "url": "https://github.com/googleapis/gcloud-mcp",
+      "commit": "238728f237ecb5f483199906b564a1767a0713f9",
+      "category": "deferred",
+      "use": "Google Cloud; until a project needs it",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "commit": "3f6334d223b52188324af3b9923b4249cd206652",
+      "category": "optional",
+      "use": "Dependency, container, IaC and secret scanning",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "behaviour": {
+        "status": "complete",
+        "basis": "Trivy 0.76.2 official installation, cache and networking docs, plus local offline filesystem smoke tests",
+        "install": "The reviewed installation is a verified standalone release archive from GitHub for the developer's OS and architecture. Extract its binary into a user-owned executable directory. No daemon, hooks or extra privileges are needed for local file scans.",
+        "downloads": "Outside the reviewed offline configuration, Trivy may fetch its vulnerability and Java databases and policy checks as OCI artifacts from the configured registries. The scan may also use registries, remote modules, VEX repositories or Maven depending on target and configuration.",
+        "network": "Default update sources include mirror.gcr.io and ghcr.io. Version checks and telemetry use check.trivy.dev. The reviewed offline mode supplies a local target and cache, disables updates and remote dependency lookups, and omits remote inputs.",
+        "telemetry": "Disable telemetry and version checks independently with --disable-telemetry and --skip-version-check on scan commands.",
+        "recommendedConfiguration": "Local filesystem mode, normal user privileges, an explicit local cache and scoped input. Offline tests used --offline-scan, --skip-db-update, --skip-java-db-update and --skip-check-update. Vulnerability scans need a populated, current database. Server, registry, plugin and privileged modes are outside this review."
+      },
+      "reviewed": "2026-12-04",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "semgrep",
+      "url": "https://github.com/semgrep/semgrep",
+      "commit": "a5844e7c2d9d04548f86048f525d467a00742656",
+      "category": "optional",
+      "use": "Static analysis engine",
+      "license": {
+        "spdx": "LGPL-2.1",
+        "file": "LICENSE",
+        "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+        "exceptions": [
+          {
+            "component": "Semgrep-maintained rules",
+            "terms": "Semgrep Rules License: internal business use; no redistribution or service use",
+            "source": "https://semgrep.dev/legal/rules-license/",
+            "note": "Finding carried from the consultant reply; not re-read during this build."
+          }
+        ]
+      },
+      "behaviour": {
+        "status": "complete",
+        "basis": "Semgrep CE 1.186.0 official CLI, metrics and distribution docs, plus a local scan with a standalone rule",
+        "install": "The reviewed installation uses the published Semgrep package and dependencies from PyPI in a user-owned isolated Python environment. It installs the CLI and analysis engine without elevated privileges, hooks or a background service.",
+        "downloads": "Installing the Python package fetches packages from the approved Python index, normally pypi.org and files.pythonhosted.org. Registry-based rules fetch from Semgrep's service. The reviewed scan supplies rules from local files.",
+        "network": "Semgrep's registry, version check and metrics use semgrep.dev. The reviewed scan uses local rules and targets, disables metrics and version checks, and uses a local settings file and log.",
+        "telemetry": "Automatic metrics can be enabled by Registry use or authentication. Set --metrics=off to disable metrics and --disable-version-check to skip version checks.",
+        "recommendedConfiguration": "Use semgrep scan in CE mode with reviewed local rules and a scoped target, without login, publishing, tracing, Pro or managed scanning. The CLI runs in the foreground and may write local settings and logs."
+      },
+      "reviewed": "2026-12-04",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "trufflehog",
+      "url": "https://github.com/trufflesecurity/trufflehog",
+      "commit": "23255461ddf3958c4d949d89925b03eaf263d838",
+      "category": "optional",
+      "use": "Secret scanning as a user-installed binary; never bundled",
+      "license": {
+        "spdx": "AGPL-3.0",
+        "file": "LICENSE",
+        "sha256": "33d580ea3d93edcb787c2fa826bbf5afcec3058ce4c894a6beaad3eb4f389d2b"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "commit": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c",
+      "category": "optional",
+      "use": "Secret scanning",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "e3884b252b3bfc045e55be43a34d1e80da070bc6f804ac95bf4660e97d62ebc6"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "skillspector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "commit": "0205488a8257869cac3054397ddd5a5d29180aab",
+      "category": "optional",
+      "use": "Skill scanning before adoption and release",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "9f8785b47596b2993a17a3fa8d747ae63126a2c5e80a9e77195a907273d71839"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "claude-code-security-review",
+      "url": "https://github.com/anthropics/claude-code-security-review",
+      "commit": "0c6a49f1fa56a1d472575da86a94dbc1edb78eda",
+      "category": "alternative",
+      "use": "Model-assisted change review",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "a9ac868c004c4cce26430b3117767b46397ba4fa25026b1e5ea6694b463baf4b"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "codex-security",
+      "url": "https://github.com/openai/codex-security",
+      "commit": "256cddf5eb503a8e34b991c86265ec85776a9b07",
+      "category": "alternative",
+      "use": "Dedicated security analysis",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending",
+      "note": "Running scans requires Codex Security access (carried from the consultant reply)."
+    },
+    {
+      "id": "nuclei",
+      "url": "https://github.com/projectdiscovery/nuclei",
+      "commit": "12d12a40a724e821b01947ecb6bcfe77de477b56",
+      "category": "optional",
+      "use": "Authorised targets only",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE.md",
+        "sha256": "5fa6644d2dd1987a79c06f4af210d2cf8cfc4ee799999029d0f9980c9cf95a2c"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "pyrit",
+      "url": "https://github.com/microsoft/PyRIT",
+      "commit": "234e9f06c8af1920db00e15679caccea44a3e706",
+      "category": "optional",
+      "use": "Scoped AI red-teaming only",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "7c77a44a8acd9b41fdc209864a8016b3d430b5d0e09309818d5b7444336df744"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "clamav",
+      "url": "https://github.com/Cisco-Talos/clamav",
+      "commit": "cad7b18a3e6505195fe08db1412449a18fc9f012",
+      "category": "optional",
+      "use": "Malware screening where relevant",
+      "license": {
+        "spdx": "NOASSERTION",
+        "file": "COPYING.txt",
+        "sha256": "0c4fd2fa9733fc9122503797648710851e4ee6d9e4969dd33fcbd8c63cd2f584",
+        "exceptions": [
+          {
+            "component": "file-level and bundled third-party code",
+            "terms": "COPYING.txt identifies GPL; SPDX variant and bundled components need human confirmation"
+          }
+        ]
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "commit": "fcc70284932276d085f01ef9f83edde90b1258cb",
+      "category": "optional",
+      "use": "DESIGN.md inspiration",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "6d4bdc9a9cf30e7beb593475fdcdbf29f981ea6bd7923f202866145409f87b44"
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "apple-design-skill",
+      "url": "https://github.com/dickwu/apple-design-skill",
+      "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+      "category": "adapted",
+      "use": "Rendered layout review method for grouping, alignment, adaptable layout and evidence, restated in jodaris-design",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "6c57f1c4a59df247a04182c9d95a45d8e040cf6995b44f1eb51d92a02ca47365",
+        "exceptions": [
+          {
+            "component": "Reproduced Apple Human Interface Guidelines text under references/hig/",
+            "terms": "Apple-owned material outside the repository's MIT grant. JODARIS links to Apple's published guidance."
+          }
+        ]
+      },
+      "behaviour": {
+        "status": "not-reviewed"
+      },
+      "reviewed": "2026-12-04",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "commit": "14f35e381cab8d0ae10824a336114a907c288146",
+      "category": "optional",
+      "use": "Architecture and document relationship graph, when a project already has one",
+      "license": {
+        "spdx": "Apache-2.0",
+        "file": "LICENSE",
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "exceptions": [
+          {
+            "component": "MIT notice",
+            "terms": "LICENSE-MIT (sha256 36ecff6bbb97aca1be64e95f42538cf796adde5864edac583e620643c096931a) and a NOTICE file are also present; which code the MIT text covers needs human review"
+          }
+        ]
+      },
+      "behaviour": {
+        "status": "partial",
+        "basis": "README at the pinned commit only; installer and code not inspected",
+        "telemetry": "README states none.",
+        "network": "Code is parsed locally. Documents, PDFs and images go to the assistant's model or a configured provider; headless extraction picks a provider from whichever API key is set.",
+        "install": "Installers write per-platform agent files and can register PreToolUse hooks, git hooks or agent extensions.",
+        "recommendedConfiguration": "Use an existing graph read-only; review hooks and provider keys before any install."
+      },
+      "reviewed": "2026-11-25",
+      "reviewer": "implementation agent; human review pending"
+    }
+  ],
+  "excludedWithoutPin": [
+    {
+      "name": "GitNexus",
+      "reason": "PolyForm Noncommercial: unsuitable for commercial users"
+    },
+    {
+      "name": "Claude-Red",
+      "reason": "Offensive workflows; not used as a source"
+    },
+    {
+      "name": "ECC, gstack, BMAD, ruflo, claude-octopus",
+      "reason": "Compete for workflow ownership"
+    },
+    {
+      "name": "raptor, bla, headroom, OmniRoute, claude-mem, firecrawl MCP",
+      "reason": "Outside the v0 scope"
+    }
+  ]
+}

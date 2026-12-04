@@ -1,0 +1,15 @@
+{
+  "name": "jodaris",
+  "owner": {
+    "name": "JODARIS"
+  },
+  "description": "Project-agnostic engineering, interface design and security skills for coding agents.",
+  "plugins": [
+    {
+      "name": "jodaris",
+      "source": "./",
+      "description": "Project-agnostic engineering, interface design and security skills for coding agents.",
+      "category": "Developer Tools"
+    }
+  ]
+}

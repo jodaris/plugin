@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jodaris",
+  "version": "0.1.0-alpha.9",
+  "description": "Project-agnostic engineering, interface design and security skills for coding agents.",
+  "author": {
+    "name": "JODARIS"
+  },
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "architecture",
+    "design",
+    "accessibility",
+    "security",
+    "nextjs",
+    "aws",
+    "electron",
+    "tauri"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "JODARIS",
+        "shortDescription": "Project-agnostic engineering, interface design and security skills for coding agents.",
+        "longDescription": "Project-agnostic engineering, interface design and security skills for coding agents.",
+        "developerName": "JODARIS",
+        "category": "Developer Tools",
+        "capabilities": []
+      }
+    }
+  }
+}

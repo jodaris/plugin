@@ -1,0 +1,20 @@
+{
+  "name": "jodaris",
+  "interface": {
+    "displayName": "JODARIS"
+  },
+  "plugins": [
+    {
+      "name": "jodaris",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
