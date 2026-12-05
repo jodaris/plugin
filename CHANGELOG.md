@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.20 — 2026-12-05
+
+- Review upstream changes and recheck findings in follow-up UI audits.
+
 ## 0.1.0-alpha.19 — 2026-12-05
 
 - Keep design verification under selected providers and expand upstream watches.

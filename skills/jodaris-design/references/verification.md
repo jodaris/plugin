@@ -11,6 +11,10 @@ Use the project's existing browser/test workflow. If none is available, use an a
 
 Use deterministic fixtures when comparing images. Wait for fonts and known async content, stabilize time-sensitive data, and mask only content whose variation is unrelated. Review visual diffs before accepting a new baseline. Keep tests and screenshots out of a shipped runtime bundle.
 
+## Follow up on a prior audit
+
+When asked to revisit a previous audit of the same surface, recheck each in-scope finding at its recorded location and in the relevant state. Match the result to the prior finding, mark it resolved, partly resolved, still present or unverified, and cite current evidence. Use unverified when the relevant state cannot be inspected or established from source.
+
 ## Check layout in the rendered interface
 
 - **Spacing.** Compare gaps within related groups and between separate groups. Keep labels, descriptions and their controls visually connected. Use the project's spacing tokens for equivalent gaps and padding.

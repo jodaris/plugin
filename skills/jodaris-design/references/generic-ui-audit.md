@@ -2,6 +2,8 @@
 
 Review the task and hierarchy first. Record tier, location, viewport or state, impact and correction. See [verification](verification.md) and [redesign](redesign.md).
 
+For a repeat audit, [recheck earlier findings](verification.md#follow-up-on-a-prior-audit).
+
 ## Required
 
 Resolve these before shipping an affected screen. Record any unresolved failure and its dependency.

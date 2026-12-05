@@ -77,6 +77,7 @@
       },
       "reviewed": "2026-11-25",
       "reviewer": "implementation agent; human review pending",
+      "note": "No effect at 8215c77. The Strix prompt now makes its proxy instructions and proxy evidence requirement conditional on tool availability. JODARIS already checks the tools and evidence available in the authorized scope, and its reproducibility and impact criteria still apply.",
       "watch": {
         "paths": [
           "LICENSE",
@@ -85,7 +86,7 @@
           "strix/skills/coordination/root_agent.md"
         ],
         "checked": {
-          "commit": "935f82350782cdf15d70cbcb3e6d7e48f49071c2",
+          "commit": "8215c77901eb6db6aa31aa719483460b0b9cf8a4",
           "date": "2026-12-05"
         }
       }
@@ -106,7 +107,7 @@
       },
       "reviewed": "2026-11-25",
       "reviewer": "implementation agent; human review pending",
-      "note": "Not bundling is a packaging choice. Per-entry metadata must be checked before any dataset is bundled.",
+      "note": "Not bundling is a packaging choice. Per-entry metadata must be checked before any dataset is bundled. No effect at 81926e8. Search command examples, stack and preset coverage, and a density-driven app-shell rule are provider-specific. JODARIS already uses product context and interaction states to assess candidate designs and resolves the search script from the installed provider.",
       "watch": {
         "paths": [
           "LICENSE",
@@ -115,7 +116,7 @@
           "src/ui-ux-pro-max/templates/base/skill-content.md"
         ],
         "checked": {
-          "commit": "8db36338810d0942567b97ce439affd1619fcf31",
+          "commit": "81926e821c58e2fd2072db285ff21ae68c19d01f",
           "date": "2026-12-05"
         }
       }
@@ -123,9 +124,9 @@
     {
       "id": "impeccable",
       "url": "https://github.com/pbakaus/impeccable",
-      "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+      "commit": "fd00b34ef636a3b69b82e500b18370664dc9274e",
       "category": "adapted",
-      "use": "Critique and refinement ideas; also an alternative",
+      "use": "Critique and refinement ideas, including rechecking earlier findings against current evidence in follow-up UI audits; also an alternative",
       "license": {
         "spdx": "Apache-2.0",
         "file": "LICENSE",
@@ -133,14 +134,15 @@
       },
       "behaviour": {
         "status": "partial",
-        "basis": "README at the pinned commit only; installer and code not inspected",
-        "telemetry": "Documented as on by default: records which visual directions were shown and picked. Opt out: `npx impeccable telemetry off`, DO_NOT_TRACK=1 or \"telemetry\": false in .impeccable/config.json. The catalog request to impeccable.style still happens.",
-        "permissions": "Live-mode Apply, when no chat session is polling, runs codex or claude with approvals and sandboxing off and the environment inherited. IMPECCABLE_LIVE_COPY_AGENT=chat keeps it in chat; off disables it.",
-        "install": "Installer offers an edit-time design hook.",
-        "recommendedConfiguration": "Not recommended until code review; if used, IMPECCABLE_LIVE_COPY_AGENT=off or chat."
+        "basis": "Watched documentation diff and license reviewed at fd00b34. Installer, implementation and runtime behavior remain unverified.",
+        "telemetry": "The README documents a default-yes telemetry prompt and records of which visual directions were shown and chosen. It says the telemetry opt-out now skips both the impeccable.style catalog request and the daily update check.",
+        "permissions": "The README says live Apply now requires an active chat session. Applying copy edits can run the project's optional validation script with the invoking user's permissions.",
+        "install": "The installer offers an edit-time design hook on supported hosts.",
+        "recommendedConfiguration": "Recommendations require implementation review. The documented live Apply opt-out is IMPECCABLE_LIVE_COPY_AGENT=off."
       },
-      "reviewed": "2026-11-25",
+      "reviewed": "2026-12-05",
       "reviewer": "implementation agent; human review pending",
+      "note": "Adopted at fd00b34. Rechecking each earlier finding before assigning a status prevents an omitted finding from being mistaken for a fix. JODARIS uses this in read-only follow-up audits with evidence from the current UI.",
       "watch": {
         "paths": [
           "LICENSE",
@@ -151,7 +153,7 @@
           "skill/reference/polish.md"
         ],
         "checked": {
-          "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+          "commit": "fd00b34ef636a3b69b82e500b18370664dc9274e",
           "date": "2026-12-05"
         }
       }
