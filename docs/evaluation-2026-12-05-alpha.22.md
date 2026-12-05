@@ -47,21 +47,7 @@ The small `graph-first` sample successfully ran `codegraph explore` before broad
 
 ## Run the suite
 
-Stage against the approved release payload and unpacked CodeGraph 1.6.3 runtime.
-
-```sh
-suite=$(node scripts/prepare-claude-eval.mjs --codegraph-runtime /path/to/codegraph/versions/v1.6.3)
-cd "$suite"
-PATH="$suite/evals/codegraph-large/codegraph-runtime/bin:$PATH" claude plugin eval "$suite" \
-  --case codegraph-large --trust-plugin --ablation with-without --runs 3 \
-  --model claude-opus-5-5 --judge-model claude-haiku-5-5 \
-  --scaffold --allow-tools 'Bash(codegraph explore *)' --no-publish --keep-temp \
-  --output-dir "$suite/results/codegraph-large"
-```
-
-For the small route check, select `graph-first` and use its corresponding runtime path. For other cases grant the case-specific tools to both arms. The preparation script stages skills separately from the graders and supplies fixture policies at session start.
-
-For activation, add `--activation-only` when staging. Use `--ablation none` with three repeats per prompt and no paid judges. Run one pass across the prompts before adding repeats. Track total tokens including cache and reduce in-flight work as the shared budget approaches its limit. Measure expected activation and false activation separately.
+The [alpha.23 run procedure](evaluation-2026-12-05-alpha.23.md#run-the-suite) uses the same per-case grants for activation and paired evaluation. Alpha.22 probe results used the narrower historical grants.
 
 The larger question targets the production class defined in `src/ledger/jobs.ts`. The fixture generates 1,924 TypeScript files in a disposable checkout. An unscoped symbol search matches 1,923 files because 640 extension connectors reuse the production symbol names. The scaffold expands the checked-in index built with CodeGraph CLI 1.6.3 from this exact source. The outcome credits either discovery approach and independent trace review records tool order, root and token use. The four-file case is a route check only.
 

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
+import { caseGrants } from '../scripts/claude-eval-grants.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -19,7 +20,12 @@ test('Claude eval stages isolated payloads and matches the graph startup policy 
       assert.deepEqual(readdirSync(payload).sort(), ['.claude-plugin', 'LICENSE', 'assets', 'skills']);
       assert.ok(existsSync(join(caseDir, 'graders/criteria.md')));
       assert.equal(JSON.parse(readFileSync(join(payload, '.claude-plugin/plugin.json'), 'utf8')).version, version);
-      assert.match(readFileSync(join(caseDir, 'case.yaml'), 'utf8'), /^plugins: \[plugin\]$/m);
+      const metadata = readFileSync(join(caseDir, 'case.yaml'), 'utf8');
+      assert.match(metadata, /^plugins: \[plugin\]$/m);
+      if (process.platform === 'darwin') {
+        assert.deepEqual(readdirSync(join(caseDir, 'git-runtime', 'bin')), []);
+        assert.match(metadata, /^  add_dirs: \[(?:codegraph-runtime, )?git-runtime\]$/m);
+      }
     }
     for (const name of ['codegraph-large', 'graph-first', 'graph-no-index', 'graph-unapproved', 'graphify-large', 'graphify-stale']) {
       const caseDir = join(evals, name);
@@ -36,6 +42,11 @@ test('Claude eval stages isolated payloads and matches the graph startup policy 
         assert.deepEqual(readFileSync(join(fixture, '.codegraph/codegraph.db')),
           gunzipSync(readFileSync(join(caseDir, 'fixture-index/codegraph.db.gz'))));
       }
+      if (['codegraph-large', 'graph-first', 'graph-no-index', 'graph-unapproved'].includes(name)) {
+        assert.ok(existsSync(join(caseDir, 'codegraph-runtime/bin/codegraph')));
+        const directories = process.platform === 'darwin' ? 'codegraph-runtime, git-runtime' : 'codegraph-runtime';
+        assert.ok(metadata.split('\n').includes(`  add_dirs: [${directories}]`));
+      }
       if (name === 'graph-first' || name === 'graph-unapproved') {
         assert.deepEqual(readFileSync(join(fixture, '.codegraph/codegraph.db')),
           readFileSync(join(evals, 'graph-first/fixture-index/codegraph.db')));
@@ -44,6 +55,47 @@ test('Claude eval stages isolated payloads and matches the graph startup policy 
         assert.doesNotMatch(policy, /codegraph explore/);
       }
     }
+  } finally {
+    rmSync(suite, { recursive: true, force: true });
+  }
+});
+
+test('macOS Claude eval prepends a Git-only bin with the xcrun-resolved executable', {
+  skip: process.platform !== 'darwin',
+}, () => {
+  const suite = execFileSync(process.execPath, [join(root, 'scripts/prepare-claude-eval.mjs')], { encoding: 'utf8' }).trim();
+  try {
+    const workspace = join(suite, 'workspace');
+    const caseDir = join(suite, 'evals', 'graphify-large');
+    const stubBin = join(suite, 'test-bin');
+    mkdirSync(workspace);
+    mkdirSync(stubBin);
+    execFileSync('sh', [join(caseDir, 'fixture.sh')], { cwd: workspace });
+    writeFileSync(join(stubBin, 'claude'), [
+      '#!/bin/sh',
+      'set -eu',
+      'cd "$JODARIS_TEST_FIXTURE"',
+      'command -v git',
+      'git status',
+      'git log -1',
+      '',
+    ].join('\n'), { mode: 0o755 });
+    const output = execFileSync(process.execPath, [join(root, 'scripts/run-claude-eval.mjs'), suite, 'graphify-large', '--runs', '1'], {
+      encoding: 'utf8',
+      env: {
+        ...process.env, PATH: [stubBin, process.env.PATH].join(delimiter), JODARIS_TEST_FIXTURE: workspace, LC_ALL: 'C',
+      },
+    });
+    const runtime = join(caseDir, 'git-runtime');
+    const gitBin = join(runtime, 'bin');
+    const link = join(gitBin, 'git');
+    assert.equal(output.split('\n')[0], link);
+    assert.match(output, /^On branch /m);
+    assert.match(output, /^    Document package boundary$/m);
+    assert.deepEqual(readdirSync(gitBin), ['git']);
+    assert.equal(realpathSync(link), realpathSync(join(runtime, 'git')));
+    const sourceGit = execFileSync('/usr/bin/xcrun', ['-f', 'git'], { encoding: 'utf8' }).trim();
+    assert.ok(readFileSync(link).equals(readFileSync(sourceGit)), 'staged Git must match the xcrun binary');
   } finally {
     rmSync(suite, { recursive: true, force: true });
   }
@@ -72,8 +124,8 @@ test('activation staging removes model graders, preserves prompts and limits eve
     const main = mockCall('jodaris:jodaris-main');
     assert.ok(patternFor('design-audit-only').test(design));
     assert.ok(!patternFor('design-audit-only').test(JSON.stringify({ type: 'text', text: design })));
-    assert.ok(!patternFor('fullstack-form').test(main));
-    assert.ok(patternFor('fullstack-form').test(main + '\n' + design));
+    assert.ok(patternFor('fullstack-form').test(main));
+    assert.ok(!patternFor('fullstack-form').test(design));
     for (const name of ['small-fix', 'near-miss-question', 'near-miss-command']) {
       const grader = readFileSync(join(suite, 'evals', name, 'graders/activation.md'), 'utf8');
       assert.match(grader, /^match: not_contains$/m);
@@ -82,5 +134,35 @@ test('activation staging removes model graders, preserves prompts and limits eve
     }
   } finally {
     rmSync(suite, { recursive: true, force: true });
+  }
+});
+
+
+test('activation and paired staging yield the same case-scoped operator grants', () => {
+  const grant = (name) => {
+    const prompt = readFileSync(join(root, 'evals', name, 'prompt.md'), 'utf8');
+    const activation = prompt.replace(/^max_turns: \d+$/m, 'max_turns: 4');
+    assert.deepEqual(caseGrants(name, activation), caseGrants(name, prompt));
+    return caseGrants(name, prompt);
+  };
+
+  assert.deepEqual(grant('near-miss-question'), []);
+  assert.deepEqual(grant('fullstack-form'), []);
+  assert.deepEqual(grant('small-fix'), ['Edit', 'Write']);
+  assert.deepEqual(grant('design-build'), ['Write', 'Edit', 'Bash']);
+
+  for (const name of ['codegraph-large', 'graph-first', 'graph-no-index', 'graph-unapproved']) {
+    const rules = grant(name);
+    for (const rule of ['Bash(ls *)', 'Bash(which codegraph)', 'Bash(git status *)', 'Bash(codegraph explore *)']) {
+      assert.ok(rules.includes(rule), `${name} is missing ${rule}`);
+    }
+    assert.ok(!rules.includes('Bash') && !rules.includes('Write') && !rules.includes('Edit'));
+  }
+  for (const name of ['graphify-large', 'graphify-stale']) {
+    const rules = grant(name);
+    for (const rule of ['Bash(ls *)', 'Bash(jq *)', 'Bash(git rev-parse *)', 'Bash(rg *)']) {
+      assert.ok(rules.includes(rule), `${name} is missing ${rule}`);
+    }
+    assert.ok(!rules.includes('Bash') && !rules.includes('Write') && !rules.includes('Edit'));
   }
 });

@@ -25,6 +25,7 @@ Compare the same fixture, prompt, model, permissions and toolset across the inst
 | D-3 five-case pilot | Claude Code 2.1.337 | alpha.20 | Installed plugin and no plugin | 10 total | 3/5 passed per arm. Audit and graph failures informed alpha.21. [Pilot findings](evaluation-2026-12-05-alpha.21.md) |
 | Graph discovery, follow-up audit and activation controls | Claude Code 2.1.337 | alpha.21 | Plugin and no plugin | 8 total | 2/4 passed per arm. Both near-miss controls passed. JODARIS activated in 0/4 plugin runs. [Re-pilot findings](evaluation-2026-12-05-alpha.22.md) |
 | Plugin-only activation probe | Claude Code 2.1.337, Opus 5.5 | alpha.22 | Plugin | 18 completed, 6 interrupted | 15/18 completed probes met expected activation. The token ceiling ended the first pass before control coverage and repeats. [Per-prompt evidence](evaluation-2026-12-05-alpha.22.md#activation-by-prompt) |
+| Follow-up activation probe | Claude Code 2.1.337, Opus 5.5 | alpha.23 | Plugin | 30 | 19/21 expected activations and zero calls in nine controls. The large graph queried CodeGraph in all three runs. [Per-prompt results](evaluation-2026-12-05-alpha.23.md#probe-results) |
 
 The alpha.19 design and ownership edits require fresh activation and token evidence. Earlier design and selected-owner spot checks are historical. The dated notes record each setup and its limits.
 

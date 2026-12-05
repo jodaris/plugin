@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.23 — 2026-12-05
+
+- Share case tool grants between activation and paired Claude Code runs, including read-only graph availability checks.
+- Route questions about existing code and architecture graphs to the main skill, and align the full-stack planning activation check with engineering ownership.
+- Stage the Git binary resolved by `xcrun` for both arms of macOS Claude Code evals.
+
 ## 0.1.0-alpha.22 — 2026-12-05
 
 - Separate activation and plugin format diagnostics from paired outcomes.

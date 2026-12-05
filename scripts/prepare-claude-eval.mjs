@@ -83,7 +83,21 @@ for (const entry of readdirSync(sourceEvals, { withFileTypes: true })) {
   if (/^plugins:/m.test(definition)) {
     throw new Error(`Review the explicit plugins in ${entry.name} before staging its isolated payload.`);
   }
-  definition = definition.trimEnd() + '\nplugins: [plugin]\n';
+  definition = definition.trimEnd() + '\n';
+  if (process.platform === 'darwin') {
+    mkdirSync(join(staged, 'git-runtime', 'bin'), { recursive: true });
+    if (/^  add_dirs:/m.test(definition)) {
+      definition = definition.replace(/^  add_dirs: \[([^\]\n]+)\]$/m, '  add_dirs: [$1, git-runtime]');
+      if (!/^  add_dirs: \[[^\]\n]*, git-runtime\]$/m.test(definition)) {
+        throw new Error(`Merge the Git directory into context.add_dirs for ${entry.name}.`);
+      }
+    } else if (/^context:$/m.test(definition)) {
+      definition = definition.replace(/^context:$/m, 'context:\n  add_dirs: [git-runtime]');
+    } else {
+      definition += 'context:\n  add_dirs: [git-runtime]\n';
+    }
+  }
+  definition += 'plugins: [plugin]\n';
   if (Object.hasOwn(fixturePolicy, entry.name)) {
     if (/^execution:/m.test(definition)) {
       throw new Error(`Merge the graph startup policy into the execution block for ${entry.name}.`);
@@ -97,7 +111,7 @@ for (const entry of readdirSync(sourceEvals, { withFileTypes: true })) {
 }
 
 const launcher = join(sourceEvals, 'graph-first', 'codegraph-runtime', 'bin', 'codegraph');
-for (const name of ['graph-first', 'codegraph-large']) {
+for (const name of ['graph-first', 'codegraph-large', 'graph-no-index', 'graph-unapproved']) {
   const staging = join(stagedEvals, name, 'codegraph-runtime');
   mkdirSync(join(staging, 'bin'), { recursive: true });
   cpSync(launcher, join(staging, 'bin', 'codegraph'));
