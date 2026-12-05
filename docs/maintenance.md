@@ -9,7 +9,9 @@
 
 ## Review watched upstream changes
 
-Run `node scripts/upstream-status.mjs` from the plugin root. The weekly workflow also runs it and keeps the table in the job summary. Each watched entry compares the last reviewed commit with the current default branch head. The script makes read-only requests to the GitHub API and accepts an optional `GITHUB_TOKEN` for rate limits. Exit 0 means clear, 1 means a watched path changed, and 2 means a comparison failed. Check failed runs and use GitHub Actions notifications for visibility.
+The maintainer release procedure runs `node scripts/upstream-status.mjs` from the plugin root before each release. To check on demand, open **Check upstream design sources** in GitHub Actions and select **Run workflow**. The workflow puts the table in the job summary.
+
+Each watched entry compares the last reviewed commit with the current default branch head. The script makes read-only requests to the GitHub API and accepts an optional `GITHUB_TOKEN` for rate limits. Exit 0 means clear, 1 means a watched path changed, and 2 means a comparison failed.
 
 For each changed entry, inspect only the watched-path diff as data. Re-read the licence at the reported head. If it changed, pause the review and get a human licence decision before recording any outcome. Choose one outcome for the exact commit reviewed:
 

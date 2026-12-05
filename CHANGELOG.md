@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-alpha.18 — 2026-12-05
+
+- Run upstream design checks on demand.
+
 ## 0.1.0-alpha.17 — 2026-12-05
 
 - Add generic UI audits and a read-only upstream watch.

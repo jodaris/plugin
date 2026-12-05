@@ -8,7 +8,7 @@
 
 The rebuild, generated-file check, offline structure check, offline Python schema test, both strict Claude validation profiles and all nine Node tests passed. Workflow YAML and fixture shell syntax passed. All seven new cases parsed, scaffolded into temporary folders and passed inline JavaScript syntax checks where applicable. The five status tests cover an unchanged head, unrelated changes, watched changes including additions and removals, API errors and truncated trees. The live run returned exit 0 for both sources. All seven watched files exist at the pins. A separate live comparison against unslop's parent commit exercised GitHub tree reads and found no changes to watched paths.
 
-SHA-256 recomputation matched the register for unslop's `LICENSE` and both copies of Hallmark's `LICENSE`. Static source inspection found that Hallmark's separate sloplint renderer can fetch linked stylesheets when given a URL. Human review of the CC BY 4.0 influence credit, a deeper sloplint behavior review, and watch lists for the other adapted sources are pending. The weekly workflow has local validation evidence pending its first hosted run.
+SHA-256 recomputation matched the register for unslop's `LICENSE` and both copies of Hallmark's `LICENSE`. Static source inspection found that Hallmark's separate sloplint renderer can fetch linked stylesheets when given a URL. Human review of the CC BY 4.0 influence credit, a deeper sloplint behavior review, and watch lists for the other adapted sources are pending. At alpha.17, upstream workflow validation was local and hosted execution was pending.
 
 ## Model evals
 
