@@ -19,7 +19,17 @@
         "status": "not-reviewed"
       },
       "reviewed": "2026-11-25",
-      "reviewer": "implementation agent; human review pending"
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": [
+          "README.md",
+          "skills/karpathy-guidelines/SKILL.md"
+        ],
+        "checked": {
+          "commit": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "cloudflare-security-audit",
@@ -36,7 +46,20 @@
         "status": "not-reviewed"
       },
       "reviewed": "2026-11-25",
-      "reviewer": "implementation agent; human review pending"
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": [
+          "LICENSE",
+          "skills/security-audit/SKILL.md",
+          "skills/security-audit/HUNTING.md",
+          "skills/security-audit/VALIDATION-AND-REPORTING.md",
+          "skills/security-audit/report-schema.json"
+        ],
+        "checked": {
+          "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "strix",
@@ -53,7 +76,19 @@
         "status": "not-reviewed"
       },
       "reviewed": "2026-11-25",
-      "reviewer": "implementation agent; human review pending"
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": [
+          "LICENSE",
+          "README.md",
+          "strix/agents/prompts/system_prompt.jinja",
+          "strix/skills/coordination/root_agent.md"
+        ],
+        "checked": {
+          "commit": "935f82350782cdf15d70cbcb3e6d7e48f49071c2",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "ui-ux-pro-max",
@@ -71,7 +106,19 @@
       },
       "reviewed": "2026-11-25",
       "reviewer": "implementation agent; human review pending",
-      "note": "Not bundling is a packaging choice. Per-entry metadata must be checked before any dataset is bundled."
+      "note": "Not bundling is a packaging choice. Per-entry metadata must be checked before any dataset is bundled.",
+      "watch": {
+        "paths": [
+          "LICENSE",
+          ".claude/skills/ui-ux-pro-max/SKILL.md",
+          "src/ui-ux-pro-max/data/ux-guidelines.csv",
+          "src/ui-ux-pro-max/templates/base/skill-content.md"
+        ],
+        "checked": {
+          "commit": "8db36338810d0942567b97ce439affd1619fcf31",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "impeccable",
@@ -93,7 +140,21 @@
         "recommendedConfiguration": "Not recommended until code review; if used, IMPECCABLE_LIVE_COPY_AGENT=off or chat."
       },
       "reviewed": "2026-11-25",
-      "reviewer": "implementation agent; human review pending"
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": [
+          "LICENSE",
+          "README.md",
+          "skill/SKILL.src.md",
+          "skill/reference/critique.md",
+          "skill/reference/critique-rubric.md",
+          "skill/reference/polish.md"
+        ],
+        "checked": {
+          "commit": "b49177d32788f2dc585c42831d845dacf1ebed2c",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "emil-kowalski-skills",
@@ -110,7 +171,20 @@
         "status": "not-reviewed"
       },
       "reviewed": "2026-11-25",
-      "reviewer": "implementation agent; human review pending"
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": [
+          "LICENSE",
+          "skills/animation-performance/SKILL.md",
+          "skills/apple-design/SKILL.md",
+          "skills/emil-design-eng/SKILL.md",
+          "skills/review-animations/STANDARDS.md"
+        ],
+        "checked": {
+          "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "vercel-agent-skills",
@@ -129,7 +203,21 @@
       },
       "reviewed": "2026-11-25",
       "reviewer": "implementation agent; human review pending",
-      "note": "Do not vendor until upstream publishes a licence text with a copyright notice, or the notice question is otherwise resolved."
+      "note": "Do not vendor until upstream publishes a licence text with a copyright notice, or the notice question is otherwise resolved.",
+      "watch": {
+        "paths": [
+          "README.md",
+          "skills/composition-patterns/SKILL.md",
+          "skills/composition-patterns/AGENTS.md",
+          "skills/react-best-practices/SKILL.md",
+          "skills/react-best-practices/AGENTS.md",
+          "skills/web-design-guidelines/SKILL.md"
+        ],
+        "checked": {
+          "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "superpowers",
@@ -601,7 +689,17 @@
         "status": "not-reviewed"
       },
       "reviewed": "2026-12-04",
-      "reviewer": "implementation agent; human review pending"
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": [
+          "LICENSE",
+          "SKILL.md"
+        ],
+        "checked": {
+          "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "graphify",
@@ -647,7 +745,17 @@
         "status": "not-reviewed"
       },
       "reviewed": "2026-12-04",
-      "reviewer": "implementation agent; human review pending"
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": [
+          "skills/frontend-design/LICENSE.txt",
+          "skills/frontend-design/SKILL.md"
+        ],
+        "checked": {
+          "commit": "41bbe19d1a1a7eaab5e7bb9050a417e5c6cffc8f",
+          "date": "2026-12-05"
+        }
+      }
     },
     {
       "id": "unslop",
@@ -691,7 +799,7 @@
       "behaviour": {
         "status": "not-reviewed",
         "basis": "A text search of sloplint.mjs found no direct network calls. The linter was not executed or reviewed in depth.",
-        "note": "The separate sloplint-render.mjs can fetch stylesheets when given a URL. Include it in the behavior review."
+        "note": "Defer behavior review until a project wants to use the linter. Keep it listed as an optional candidate outside recommendations and rollout requirements. Include sloplint-render.mjs in that review because it can fetch stylesheets when given a URL."
       },
       "reviewed": "2026-12-05",
       "reviewer": "implementation agent; human review pending"

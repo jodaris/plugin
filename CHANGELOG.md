@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.19 — 2026-12-05
+
+- Keep design verification under selected providers and expand upstream watches.
+- Require the owner's announced reference for adoption and defer Hallmark linter review until a project requests it.
+
 ## 0.1.0-alpha.18 — 2026-12-05
 
 - Run upstream design checks on demand.

@@ -1,13 +1,15 @@
 # Adopting JODARIS
 
-JODARIS supplies engineering, design and security defaults wherever project policy is silent. Projects keep their own technology choices, design system and release policy. Pin a reviewed Git reference. Use a published tag or the full commit SHA.
+JODARIS supplies engineering, design and security defaults wherever project policy is silent. Projects keep their own technology choices, design system and release policy. Pin the reference the owner has announced as approved, using its tag or full commit SHA. Treat published tags as version markers and wait for the owner's approval announcement before adopting one.
 
 ## Install from GitHub
+
+Replace `APPROVED_REF` in the examples with the reference announced by the owner.
 
 Claude Code
 
 ```sh
-claude plugin marketplace add jodaris/plugin
+claude plugin marketplace add 'jodaris/plugin#APPROVED_REF'
 claude plugin install jodaris@jodaris
 ```
 
@@ -16,13 +18,13 @@ For Claude Code team adoption, the following project settings can prompt trusted
 ```json
 {
   "extraKnownMarketplaces": {
-    "jodaris": { "source": { "source": "github", "repo": "jodaris/plugin" } }
+    "jodaris": { "source": { "source": "github", "repo": "jodaris/plugin", "ref": "APPROVED_REF" } }
   },
   "enabledPlugins": { "jodaris@jodaris": true }
 }
 ```
 
-Codex CLI 0.170.0 exposes these per-installation commands. Replace `APPROVED_REF` with an existing Git ref, or use the Codex plugin picker after adding the marketplace. [Codex marketplace packaging](https://developers.openai.com/plugins/build/plugins)
+Codex CLI 0.170.0 exposes these per-installation commands. You can also use the Codex plugin picker after adding the pinned marketplace. [Codex marketplace packaging](https://developers.openai.com/plugins/build/plugins)
 
 ```sh
 codex plugin marketplace add jodaris/plugin --ref APPROVED_REF

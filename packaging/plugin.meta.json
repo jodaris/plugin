@@ -1,7 +1,7 @@
 {
   "name": "jodaris",
   "displayName": "JODARIS",
-  "version": "0.1.0-alpha.18",
+  "version": "0.1.0-alpha.19",
   "description": "Project-agnostic engineering, interface design and security skills for coding agents.",
   "longDescription": "JODARIS helps developers plan and implement application changes, design and verify interfaces, and review security and supply-chain risks. It uses the project's own stack, conventions and tools. The three skills work offline and install no hooks, servers or telemetry.",
   "repository": "https://github.com/jodaris/plugin",

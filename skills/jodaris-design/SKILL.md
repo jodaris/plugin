@@ -10,7 +10,7 @@ metadata:
 
 ## Domain boundary
 
-Own task flows, hierarchy, visual tokens, responsive layout, accessibility and interaction states. Within host rules, follow the user's chosen design provider, then the project's, then this skill. Apply one owner per workflow. Scale review to the change.
+Own task flows, hierarchy, visual tokens, responsive layout, accessibility and interaction states. Within host rules, follow the user's chosen design provider, then the project's, then this skill. Apply one owner per workflow. For polish or redesign led by another provider, follow the [coexisting checks](references/redesign.md#selected-design-provider). Scale review to the change.
 
 ## Design workflow
 

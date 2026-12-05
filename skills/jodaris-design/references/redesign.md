@@ -1,5 +1,11 @@
 # Audit, polish and redesign
 
+## Selected design provider
+
+When unslop, Hallmark or another selected provider leads polish or redesign, leave direction, generic-UI audits and styling to that provider. Unless project policy overrides the checks, make the [preservation record](#preserve-behavior) before edits. Afterwards, compare behavior and check the changed UI against the [WCAG 2.2 AA company default](baseline.md). Report failures to the user. Route fixes through the provider or get user approval to make them. If the provider is unavailable, report it and pause before editing.
+
+## JODARIS-led work
+
 Inspect the screen, project rules and working flows before choosing a mode. Start with the user's requested outcome. Assess findings with the [generic UI audit](generic-ui-audit.md). A request to polish an existing screen authorizes scoped fixes. A change of design direction requires a redesign request.
 
 | Mode | Work |
