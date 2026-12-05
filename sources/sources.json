@@ -648,6 +648,82 @@
       },
       "reviewed": "2026-12-04",
       "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+      "category": "adapted",
+      "use": "Generic-UI tells, triage, direction and pass-order ideas, restated in jodaris-design; also an alternative",
+      "license": {
+        "spdx": "CC-BY-4.0",
+        "file": "LICENSE",
+        "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+      },
+      "behaviour": {
+        "status": "partial",
+        "basis": "SKILL.md, references and scripts read at the pinned commit. No upstream code was executed.",
+        "snapshot": "Loads arbitrary URLs.",
+        "video": "Serves files locally on 127.0.0.1, invokes ffmpeg through execFileSync with argument arrays, and requires video credit.",
+        "imageGeneration": "Uses paid providers and requests approval for each run."
+      },
+      "reviewed": "2026-12-05",
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": ["LICENSE", "skills/unslop/SKILL.md", "skills/unslop/references/signs.md"],
+        "checked": {
+          "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+          "date": "2026-12-05"
+        }
+      }
+    },
+    {
+      "id": "hallmark-sloplint",
+      "url": "https://github.com/Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "category": "optional",
+      "use": "Candidate deterministic interface check, tuned to Hallmark token names",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d"
+      },
+      "behaviour": {
+        "status": "not-reviewed",
+        "basis": "A text search of sloplint.mjs found no direct network calls. The linter was not executed or reviewed in depth.",
+        "note": "The separate sloplint-render.mjs can fetch stylesheets when given a URL. Include it in the behavior review."
+      },
+      "reviewed": "2026-12-05",
+      "reviewer": "implementation agent; human review pending"
+    },
+    {
+      "id": "hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "category": "adapted",
+      "use": "Gate tiers, redesign behaviour preservation and objective layout checks, restated in jodaris-design; also an alternative",
+      "license": {
+        "spdx": "MIT",
+        "file": "LICENSE",
+        "sha256": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d"
+      },
+      "behaviour": {
+        "status": "partial",
+        "basis": "README, SKILL.md, gates.md, and the capture, image-generation and hook scripts read at the pinned commit. No upstream code was executed.",
+        "capture": "capture.mjs can attach to a running Chrome instance through a DevTools port.",
+        "imageGeneration": "imagegen.mjs sends prompts to Together AI.",
+        "hooks": "install-hook.mjs modifies Claude Code settings at user or project scope.",
+        "install": "Upstream setup instructions include global installs."
+      },
+      "reviewed": "2026-12-05",
+      "reviewer": "implementation agent; human review pending",
+      "watch": {
+        "paths": ["LICENSE", "skills/hallmark/SKILL.md", "skills/hallmark/references/gates.md", "skills/hallmark/references/redesign.md"],
+        "checked": {
+          "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+          "date": "2026-12-05"
+        }
+      }
     }
   ],
   "excludedWithoutPin": [

@@ -63,14 +63,34 @@ for (const entry of readdirSync(evalsDir, { withFileTypes: true })) {
   if (fixture && existsSync(casePath) && !/^ {2}scaffold_script: fixture\.sh\s*$/m.test(readFileSync(casePath, 'utf8'))) bad(`${entry.name}: case.yaml must reference fixture.sh`);
 }
 const ids = new Set();
+const fullSha = /^[0-9a-f]{40}$/;
+const validWatchPath = path => typeof path === 'string' && !/[\\\x00-\x1f\x7f]/.test(path)
+  && path.split('/').every(part => part && part !== '.' && part !== '..');
+const validDate = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+};
 for (const e of reg.entries) {
   if (ids.has(e.id)) bad('duplicate ' + e.id); ids.add(e.id);
-  if (!/^[0-9a-f]{40}$/.test(e.commit)) bad(e.id + ': commit');
+  if (!fullSha.test(e.commit)) bad(e.id + ': commit');
   if (!e.license.spdx || /UNKNOWN|NOT FOUND/.test(e.license.spdx)) bad(e.id + ': licence');
   if (!e.license.file && !e.license.evidence) bad(e.id + ': licence evidence');
   if (!['bundled', 'adapted', 'optional', 'alternative', 'deferred', 'excluded'].includes(e.category)) bad(e.id + ': category');
   if (!['not-reviewed', 'partial', 'complete'].includes(e.behaviour.status)) bad(e.id + ': behavior status');
   if (e.category === 'bundled' && e.behaviour.status !== 'complete') bad(e.id + ': bundled without a complete behaviour record');
+  if (e.watch !== undefined) {
+    const paths = e.watch?.paths;
+    if (!Array.isArray(paths) || !paths.length || !paths.every(validWatchPath) || new Set(paths).size !== paths.length) {
+      bad(e.id + ': watch.paths must contain distinct repository-relative paths');
+    } else if (e.license.file && !paths.includes(e.license.file)) {
+      bad(e.id + ': watch.paths must include the licence file');
+    }
+    const checked = e.watch?.checked;
+    if (typeof checked?.commit !== 'string' || !fullSha.test(checked.commit) || !validDate(checked.date)) {
+      bad(e.id + ': watch.checked needs a full commit SHA and a valid YYYY-MM-DD date');
+    }
+  }
 }
 errs.forEach(e => console.error('FAIL ' + e));
 console.log(errs.length ? errs.length + ' problem(s)' : 'structure: ok');

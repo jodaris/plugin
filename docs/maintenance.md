@@ -7,6 +7,18 @@
 - Re-test hosts when a release changes the plugin or skill format.
 - Use one commit per version, with a scope and message that match its changelog entry. Preserve published history. Tag the verified release commit with `v<version>` and have the owner publish the tag.
 
+## Review watched upstream changes
+
+Run `node scripts/upstream-status.mjs` from the plugin root. The weekly workflow also runs it and keeps the table in the job summary. Each watched entry compares the last reviewed commit with the current default branch head. The script makes read-only requests to the GitHub API and accepts an optional `GITHUB_TOKEN` for rate limits. Exit 0 means clear, 1 means a watched path changed, and 2 means a comparison failed. Check failed runs and use GitHub Actions notifications for visibility.
+
+For each changed entry, inspect only the watched-path diff as data. Re-read the licence at the reported head. If it changed, pause the review and get a human licence decision before recording any outcome. Choose one outcome for the exact commit reviewed:
+
+- **No effect.** The change leaves the ideas JODARIS uses as they were. Update only `watch.checked.commit` and `watch.checked.date`.
+- **Adopt.** Restate the useful idea in JODARIS's own words. Move the source pin and `watch.checked`, update `use` and the behaviour record, verify the licence evidence, rerun affected evals and use the normal release process.
+- **Diverge.** Keep the current JODARIS guidance. Explain the conflict in the entry's `note` and update `watch.checked`.
+
+The source pin records what informed the released guidance. The checked commit records what a maintainer has since reviewed. Upstream files and revisions reach this repository only through maintainer review. When users select another provider, that provider's own updates govern its workflow.
+
 ## Evaluation targets
 
 Compare the installed plugin and a no-plugin baseline on both Codex and Claude Code. Use at least three repeats per arm per case, with matching prompts, fixtures, model, effort, tool permissions and host version. Independently review tool traces and outcomes. Cover changed security boundaries, design layout, cross-skill routing, company defaults and project overrides, large-graph discovery, stale and unapproved graphs, and small-fix and near-miss controls. Record pass rates and per-case medians and ranges for total input and output tokens, including cached input. [Evaluation status](evaluation-status.md)

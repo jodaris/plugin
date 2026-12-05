@@ -6,7 +6,15 @@ Use this reference for new pages, visual refreshes, token choices and design cri
 
 Read the current interface and any `DESIGN.md`, brand guide or token source first. Identify the audience, primary task, content density and environment: a frequent-use operations table and a public campaign have different needs. Preserve an existing product's identity unless a redesign is requested.
 
-For a new direction, state a short rationale connecting the product to its type, palette, composition and imagery. Use actual headings, labels and representative data early. Test the longest useful content before refining decoration. Distinctiveness can come from proportion, editorial structure or relevant imagery; it does not require animation or unusual navigation.
+For a new direction, connect type, palette, composition and imagery to a short design rationale.
+
+- **Product** describes what it does and for whom in one sentence.
+- **Character** uses two or three concrete words that guide design choices. Labels such as clean, modern, sleek and premium are too broad.
+- **World** names a place or material that fits the product.
+- **Moments** identifies one or two pieces of content that can carry visual richness while surrounding controls stay quiet.
+- **Signature** describes one detail particular to this product.
+
+Use actual headings, labels and representative data early. Test the longest useful content before refining decoration. Distinctiveness can come from proportion, editorial structure or relevant imagery.
 
 If an installed UI/UX Pro Max dataset is useful, resolve its search script from that installation and query the detected stack and product context. Treat results as candidates. This package does not bundle that dataset or promise database results. Do not install another domain provider merely to complete a normal design task.
 
@@ -18,7 +26,7 @@ If an installed UI/UX Pro Max dataset is useful, resolve its search script from 
 | Type | Existing families, size/weight/line-height roles, readable measure, fallback and loading behavior |
 | Color | Semantic foreground/background pairs for surfaces, actions, status, borders and focus in supported modes |
 | Geometry | Shared content edges, spacing within and between groups, content width, control size, radius and layer relationships |
-| Imagery | Purpose, source/license, crop, aspect ratio, fallback and text alternative |
+| Imagery | Use project-owned or openly licensed images. Record each source and licence and give required credit. Confirm the provider permits AI-assisted selection. Specify purpose, crop, aspect ratio, fallback and text alternative. |
 | Responsive behavior | What wraps, reorders, becomes scrollable or changes navigation; preserve the same task |
 
 Use tokens already supported by the project. Measure rendered text contrast against its actual surface; target WCAG AA text contrast (4.5:1 for ordinary text, 3:1 for qualifying large text) and 3:1 for relevant control boundaries and state indicators. Color alone must not carry status. Respect the project's stronger requirements.

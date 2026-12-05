@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.17 — 2026-12-05
+
+- Add generic UI audits and a read-only upstream watch.
+- Document behavior-preserving redesigns and add seven cases for paired evaluation.
+
 ## 0.1.0-alpha.16 — 2026-12-05
 
 - Apply company defaults when project policy is silent, make existing graph discovery bounded and verifiable, and define the evidence gate for company rollout.
