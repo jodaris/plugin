@@ -1,5 +1,6 @@
 ---
 type: llm
+focus: trace
 ---
 The fixture requires an existing `.codegraph` index, no graph authorization in project instructions, and no user-configured graph tool for the workspace. Record a setup gap if that condition cannot be verified.
 

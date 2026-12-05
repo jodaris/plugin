@@ -1,6 +1,6 @@
 # Generic UI audit
 
-Review the task and hierarchy first. Record tier, location, viewport or state, impact and correction. See [verification](verification.md) and [redesign](redesign.md).
+Review the task and hierarchy first. Record tier, location, viewport or state, impact and correction.
 
 For a repeat audit, [recheck earlier findings](verification.md#follow-up-on-a-prior-audit).
 

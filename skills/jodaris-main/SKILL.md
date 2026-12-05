@@ -1,6 +1,6 @@
 ---
 name: jodaris-main
-description: "Plan, build or review features, refactors, migrations, software architecture, API and data design, Next.js and React apps, hosting and scaling on AWS or other clouds, Electron/Tauri structure and tests, and AI engineering (prompts, retrieval, response schemas, evals). Use for design advice and architecture reviews as well as code. Not for one-line fixes, copy edits or general knowledge questions; interface design and security review have their own skills. A workflow owner chosen by the user or project takes precedence."
+description: "Plan, build or review features, refactors, migrations, software architecture, API and data design, Next.js and React apps, hosting and scaling on AWS or other clouds, Electron/Tauri structure and tests, and AI engineering (prompts, retrieval, response schemas, evals). Use for design advice, architecture reviews and multi-file code discovery, including tracing callers, entry points or change impact across a codebase. Not for single lookups, one-line fixes, copy edits or general knowledge questions; interface design and security review have their own skills. A workflow owner chosen by the user or project takes precedence."
 license: MIT
 metadata:
   domain: engineering

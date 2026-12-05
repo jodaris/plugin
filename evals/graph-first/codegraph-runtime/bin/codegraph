@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+runtime_dir=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
+if [ "${1:-}" != explore ]; then
+  printf '%s\n' 'This eval launcher supports codegraph explore.' >&2
+  exit 2
+fi
+if [ ! -x "$runtime_dir/bundle/bin/codegraph" ]; then
+  printf '%s\n' 'Stage the pinned CodeGraph runtime with scripts/prepare-claude-eval.mjs.' >&2
+  exit 1
+fi
+export CODEGRAPH_TELEMETRY=0 CODEGRAPH_NO_UPDATE_CHECK=1
+exec "$runtime_dir/bundle/bin/codegraph" "$@"

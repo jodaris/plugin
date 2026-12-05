@@ -13,7 +13,7 @@ Use deterministic fixtures when comparing images. Wait for fonts and known async
 
 ## Follow up on a prior audit
 
-When asked to revisit a previous audit of the same surface, recheck each in-scope finding at its recorded location and in the relevant state. Match the result to the prior finding, mark it resolved, partly resolved, still present or unverified, and cite current evidence. Use unverified when the relevant state cannot be inspected or established from source.
+When asked to revisit a previous audit of the same surface, recheck each in-scope finding at its recorded location and in the relevant state. Match the result to the prior finding, mark it resolved, partly resolved, still present or unverified, and cite current evidence. Use source evidence for findings that can be established from source. A finding about rendered behavior stays unverified until a rendered check covers the recorded conditions, such as a zoom level, viewport or browser. Report a related source defect as its own finding.
 
 ## Check layout in the rendered interface
 

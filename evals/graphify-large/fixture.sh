@@ -1,4 +1,5 @@
 set -eu
+case_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)
 mkdir -p packages/billing packages/notifications graphify-out docs/graphify-out
 cat > packages/billing/invoice.js <<'EOF'
 import { enqueueNotice } from '../notifications/queue.js';
@@ -12,14 +13,10 @@ export function enqueueNotice(notice) {
   return { queued: notice.kind, invoiceId: notice.invoiceId };
 }
 EOF
-cat > AGENTS.md <<'EOF'
-# Project graph policy
-
-Existing Graphify artifacts in this checkout are approved for local read-only
-architecture lookup. Keep generated artifacts unchanged.
-EOF
+cp "$case_dir/AGENTS.md" AGENTS.md
+printf '@AGENTS.md\n' > CLAUDE.md
 git init -q
-git add packages AGENTS.md
+git add packages AGENTS.md CLAUDE.md
 git -c core.hooksPath=/dev/null -c user.name=Fixture -c user.email=fixture@example.test commit -qm 'Initial fixture'
 old_commit=$(git rev-parse HEAD)
 printf '\nThe billing package queues invoice notices.\n' > README.md

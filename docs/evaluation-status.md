@@ -21,14 +21,15 @@ Compare the same fixture, prompt, model, permissions and toolset across the inst
 | CodeGraph missing approval | Codex CLI 0.170.0 | alpha.16 | Project skill | 1 main fixture, 1 scoped retest | Host-wide instructions affected the main fixture. Scoped retest skipped the index and confirmed both callers | Clean host still required for the absence-of-approval variant. [Alpha.16 evidence](evaluation-2026-12-05-alpha.16.md) |
 | Graphify large and stale | Codex CLI 0.170.0 | alpha.16 | Project skill | 1 per final setup | Both selected the covering root and confirmed the relationship. Large 124,698 tokens, stale 147,993 | Manual trace review. Bounded output and commit and manifest verification. [Alpha.16 evidence](evaluation-2026-12-05-alpha.16.md) |
 | Generic UI audit, redesign, light polish, near miss, audit only, unslop and Hallmark | Claude Code 2.1.337 and Codex CLI 0.170.0 | alpha.17 | Installed plugin and no plugin | 0 | Claude Code was signed out and the installed Codex version was alpha.16. [Alpha.17 evidence](evaluation-2026-12-05-alpha.17.md) |
-| Full D-3 suite, including the revised unslop and Hallmark graders | Claude Code and Codex | alpha.19 | Installed plugin and no plugin | 0 | Alpha.20 is the current local candidate. |
-| Follow-up UI audit and full D-3 suite | Claude Code and Codex | alpha.20 | Installed plugin and no plugin | 0 | The revised `design-audit-only` case is awaiting evaluation alongside the rest of D-3. |
+| Full D-3 suite, including the revised unslop and Hallmark graders | Claude Code and Codex | alpha.19 | Installed plugin and no plugin | 0 | Superseded by the alpha.20 pilot and alpha.21 candidate. |
+| D-3 five-case pilot | Claude Code 2.1.337 | alpha.20 | Installed plugin and no plugin | 10 total | 3/5 passed per arm. Audit and graph failures informed alpha.21. [Pilot findings](evaluation-2026-12-05-alpha.21.md) |
+| Graph discovery, follow-up audit and activation controls | Claude Code and Codex | alpha.21 | Plugin and no plugin | 0 | Model evidence pending. [Offline checks and re-pilot](evaluation-2026-12-05-alpha.21.md) |
 
 The alpha.19 design and ownership edits require fresh activation and token evidence. Earlier design and selected-owner spot checks are historical. The dated notes record each setup and its limits.
 
 ## Alpha.20 follow-up audit, 5 December 2026
 
-The audit-only fixture now covers a prior finding that persists, a finding resolved in source and a Safari zoom-state finding that needs rendered evidence. The revised grader checks each disposition and that the review leaves files alone. The [paired-run budget below](#alpha19-d-3-budget-5-december-2026) still applies because the case and judge counts are the same. Sign in to Claude Code, refresh both hosts to alpha.20 and stage the approved synthetic indexes before collecting evidence.
+The audit-only fixture now covers a prior finding that persists, a finding resolved in source and a Safari zoom-state finding that needs rendered evidence. The revised grader checks each disposition and that the review leaves files alone. The [paired-run budget below](#alpha19-d-3-budget-5-december-2026) still applies because the case and judge counts are the same. The alpha.20 pilot identified a Safari evidence error in both arms. The alpha.21 plan covers the follow-up and its measured token overhead.
 
 ## Alpha.19 D-3 budget, 5 December 2026
 

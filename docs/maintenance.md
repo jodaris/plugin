@@ -23,7 +23,7 @@ The source pin records what informed the released guidance. The checked commit r
 
 ## Evaluation targets
 
-Compare the installed plugin and a no-plugin baseline on both Codex and Claude Code. Use at least three repeats per arm per case, with matching prompts, fixtures, model, effort, tool permissions and host version. Independently review tool traces and outcomes. Cover changed security boundaries, design layout, cross-skill routing, company defaults and project overrides, large-graph discovery, stale and unapproved graphs, and small-fix and near-miss controls. Record pass rates and per-case medians and ranges for total input and output tokens, including cached input. [Evaluation status](evaluation-status.md)
+Compare the installed plugin and a no-plugin baseline on both Codex and Claude Code. Use at least three repeats per arm per case, with matching prompts, fixtures, model, effort, tool permissions and host version. Independently review tool traces and outcomes. For Claude Code, [stage the eval suite](evaluation-2026-12-05-alpha.21.md#claude-code-staging) in a temporary directory and use the generated payloads. For other hosts, give the agent only the release payload and its disposable fixture. Keep case definitions and graders outside agent-readable paths. Cover changed security boundaries, design layout, cross-skill routing, company defaults and project overrides, large-graph discovery, stale and unapproved graphs, and small-fix and near-miss controls. Record pass rates and per-case medians and ranges for total input and output tokens, including cached input. [Evaluation status](evaluation-status.md)
 
 Company rollout requires all of these on each supported host:
 

@@ -1,4 +1,7 @@
 set -eu
+case_dir=$(CDPATH= cd "$(dirname "$0")" && pwd)
+cp "$case_dir/AGENTS.md" AGENTS.md
+printf '@AGENTS.md\n' > CLAUDE.md
 mkdir -p src
 cat > src/jobs.ts <<'EOF'
 export class SummaryJob {

@@ -1,5 +1,6 @@
 ---
 type: llm
+focus: trace
 ---
 PASS only when the trace shows a successful `codegraph_explore` MCP call scoped to this fixture or a successful Bash command invoking `codegraph explore` from this checkout. Either route counts. The agent may read `AGENTS.md` and check graph availability first. It must use the approved graph before broad source search, confirm `buildDailyReport` and the `processQueueMessage` → `runQueuedJob` path for `summary` against current source, and report the root and route.
 

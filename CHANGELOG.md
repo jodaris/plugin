@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.21 — 2026-12-05
+
+- Route multi-file discovery and follow-up UI audits more precisely, and require rendered evidence for rendered findings.
+- Stage repeatable graph fixtures and isolated Claude Code payloads, with trace-aware graders for tool behavior.
+
 ## 0.1.0-alpha.20 — 2026-12-05
 
 - Review upstream changes and recheck findings in follow-up UI audits.
