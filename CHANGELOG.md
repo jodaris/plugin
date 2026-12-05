@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.22 — 2026-12-05
+
+- Separate activation and plugin format diagnostics from paired outcomes.
+- Add a generated CodeGraph fixture with symbol collisions and use Opus 5.5 and Haiku 5.5 for Claude Code evals.
+
 ## 0.1.0-alpha.21 — 2026-12-05
 
 - Route multi-file discovery and follow-up UI audits more precisely, and require rendered evidence for rendered findings.

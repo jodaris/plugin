@@ -23,7 +23,8 @@ Compare the same fixture, prompt, model, permissions and toolset across the inst
 | Generic UI audit, redesign, light polish, near miss, audit only, unslop and Hallmark | Claude Code 2.1.337 and Codex CLI 0.170.0 | alpha.17 | Installed plugin and no plugin | 0 | Claude Code was signed out and the installed Codex version was alpha.16. [Alpha.17 evidence](evaluation-2026-12-05-alpha.17.md) |
 | Full D-3 suite, including the revised unslop and Hallmark graders | Claude Code and Codex | alpha.19 | Installed plugin and no plugin | 0 | Superseded by the alpha.20 pilot and alpha.21 candidate. |
 | D-3 five-case pilot | Claude Code 2.1.337 | alpha.20 | Installed plugin and no plugin | 10 total | 3/5 passed per arm. Audit and graph failures informed alpha.21. [Pilot findings](evaluation-2026-12-05-alpha.21.md) |
-| Graph discovery, follow-up audit and activation controls | Claude Code and Codex | alpha.21 | Plugin and no plugin | 0 | Model evidence pending. [Offline checks and re-pilot](evaluation-2026-12-05-alpha.21.md) |
+| Graph discovery, follow-up audit and activation controls | Claude Code 2.1.337 | alpha.21 | Plugin and no plugin | 8 total | 2/4 passed per arm. Both near-miss controls passed. JODARIS activated in 0/4 plugin runs. [Re-pilot findings](evaluation-2026-12-05-alpha.22.md) |
+| Plugin-only activation probe | Claude Code 2.1.337, Opus 5.5 | alpha.22 | Plugin | 18 completed, 6 interrupted | 15/18 completed probes met expected activation. The token ceiling ended the first pass before control coverage and repeats. [Per-prompt evidence](evaluation-2026-12-05-alpha.22.md#activation-by-prompt) |
 
 The alpha.19 design and ownership edits require fresh activation and token evidence. Earlier design and selected-owner spot checks are historical. The dated notes record each setup and its limits.
 
@@ -38,3 +39,7 @@ The 32 checked-in cases need 192 agent runs per host at three repeats per arm. E
 For rollout evidence, budget 35 matched setups. Run `graph-first` separately with the CLI and MCP routes, and exercise the available and unavailable setups for each selected design provider. This raises the per-host schedule to 210 agent runs and 630 judge calls. Use the same fixtures, tools and permissions in each matched arm. Review the full traces for critical checks and count only comparable outcome criteria in the paired gate.
 
 Use 120,000 total tokens per agent run for planning, including cached input. [Earlier local measurements](evaluation-2026-12-05-alpha.17.md#model-evals) put seven cases at about 76,000–150,000 tokens per run across both arms. Allow 12,000 tokens per judge vote for the rubric, evidence and response. That gives about 30 million tokens per host for the checked-in cases and about 33 million per host for the expanded schedule, before retries. Both hosts use the same planning assumptions while matched usage data is pending.
+
+## Alpha.22 budget
+
+The generated CodeGraph case raises the full suite to 36 matched setups, 216 agent runs and 648 judge votes per host. Use `claude-opus-5-5` for the agent and `claude-haiku-5-5` for the judge on Claude Code. The current planning estimate is about 31M tokens per host. The short activation probe extrapolates to about 23M with the same judge allowance. [Basis and limits](evaluation-2026-12-05-alpha.22.md#full-suite-estimate)

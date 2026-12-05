@@ -1,5 +1,7 @@
 # D-3 pilot findings and alpha.21 re-pilot
 
+For current Claude Code model pins and staging, see the [alpha.22 evaluation procedure](evaluation-2026-12-05-alpha.22.md#run-the-suite).
+
 The alpha.20 pilot ran on Claude Code 2.1.337 with Claude Sonnet 4.6 and three Haiku 4.5 votes per run. One plugin and one baseline run per case yielded 10 agent runs and 30 votes. Both arms passed the unslop-unavailable, security and typo controls. The audit and graph rows below describe historical measurements.
 
 | Case | Installed tokens | Baseline tokens | Outcome in both arms |

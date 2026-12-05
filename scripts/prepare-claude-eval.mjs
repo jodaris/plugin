@@ -4,13 +4,15 @@ import {
   cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const source = fileURLToPath(new URL('../', import.meta.url));
-const [flag, directory, ...extra] = process.argv.slice(2);
+const options = process.argv.slice(2);
+const activationOnly = options.includes('--activation-only');
+const [flag, directory, ...extra] = options.filter(option => option !== '--activation-only');
 if (extra.length || (flag !== undefined && (flag !== '--codegraph-runtime' || !directory))) {
-  throw new Error('Usage: node scripts/prepare-claude-eval.mjs [--codegraph-runtime DIR]');
+  throw new Error('Usage: node scripts/prepare-claude-eval.mjs [--activation-only] [--codegraph-runtime DIR]');
 }
 
 const runtime = directory && resolve(directory);
@@ -38,6 +40,7 @@ const suite = mkdtempSync(join(tmpdir(), 'jodaris-claude-eval-'));
 const sourceEvals = join(source, 'evals');
 const stagedEvals = join(suite, 'evals');
 const fixturePolicy = {
+  'codegraph-large': 'codegraph-large',
   'graph-first': 'graph-first',
   'graph-no-index': 'graph-no-index',
   'graph-unapproved': 'graph-no-index',
@@ -45,14 +48,26 @@ const fixturePolicy = {
   'graphify-stale': 'graphify-large',
 };
 
+const providerCases = new Set(['design-selected-hallmark', 'design-selected-unslop', 'selected-owner']);
+
 for (const entry of readdirSync(sourceEvals, { withFileTypes: true })) {
   const caseDir = join(sourceEvals, entry.name);
   if (!entry.isDirectory() || !existsSync(join(caseDir, 'prompt.md'))) continue;
+  if (activationOnly && providerCases.has(entry.name)) continue;
   const staged = join(stagedEvals, entry.name);
   cpSync(caseDir, staged, {
     recursive: true,
-    filter: path => !['bundle', '.DS_Store'].includes(basename(path)) && !basename(path).startsWith('._'),
+    filter: path => !['bundle', '.DS_Store'].includes(basename(path)) && !basename(path).startsWith('._')
+      && (!activationOnly || basename(dirname(path)) !== 'graders' || basename(path) === 'activation.md'),
   });
+
+  if (activationOnly) {
+    const prompt = join(staged, 'prompt.md');
+    writeFileSync(prompt, readFileSync(prompt, 'utf8').replace(/^max_turns: \d+$/m, 'max_turns: 4'));
+    if (!existsSync(join(staged, 'graders', 'activation.md'))) {
+      throw new Error(`Missing activation grader for ${entry.name}`);
+    }
+  }
 
   const payload = join(staged, 'plugin');
   mkdirSync(join(payload, '.claude-plugin'), { recursive: true });
@@ -81,9 +96,12 @@ for (const entry of readdirSync(sourceEvals, { withFileTypes: true })) {
   writeFileSync(metadata, definition);
 }
 
-if (runtime) {
-  const stagedRuntime = join(stagedEvals, 'graph-first', 'codegraph-runtime', 'bundle');
-  cpSync(runtime, stagedRuntime, { recursive: true, verbatimSymlinks: true });
+const launcher = join(sourceEvals, 'graph-first', 'codegraph-runtime', 'bin', 'codegraph');
+for (const name of ['graph-first', 'codegraph-large']) {
+  const staging = join(stagedEvals, name, 'codegraph-runtime');
+  mkdirSync(join(staging, 'bin'), { recursive: true });
+  cpSync(launcher, join(staging, 'bin', 'codegraph'));
+  if (runtime) cpSync(runtime, join(staging, 'bundle'), { recursive: true, verbatimSymlinks: true });
 }
 
 console.log(suite);
