@@ -2,6 +2,12 @@
 
 The alpha.23 D-3 suite ran 36 matched setups on Claude Code 2.1.337, with Opus 5.5 agents and Haiku 5.5 judges. The plugin passed 91/108 outcomes and the baseline passed 77/108. The plugin met expected activation in 78/84 runs and stayed inactive in all 24 expected-inactive runs. The suite met the 10-point outcome gain. It missed the 90% pass floor, the no-regression rule and the token and graph requirements. Raw results and trace review are retained under `/private/tmp/jodaris-d3-alpha23.sklRLM`.
 
+## Stopped alpha.24 D-3 run
+
+Claude Code 2.1.337 ran tagged commit `6c35ba54d01f64f001c938c0ad7ac400ce95ff19` with Opus 5.5 agents and Sonnet 5.5 judges. The run stopped after 160 of 216 scored runs when all three plugin plans for `local-submission-gate` let a matching user-writable receipt replace current checks. Sonnet passed all nine votes on those three plans. Independent review recorded 70/80 plugin passes and 51/80 baseline passes. Expected activation matched in 65/68 runs. The combined token upper bound was 26,547,217, including cache and judge usage. The critical-check and overhead conditions failed, and the full-suite outcome comparison is incomplete. The remaining 56 alpha.24 runs are closed and Codex stays on hold.
+
+[Scorecard and gate report](/private/tmp/jodaris-d3-alpha24.wisrWO/gate-report.md) · [Independent review](/private/tmp/jodaris-d3-alpha24.wisrWO/independent-review.md) · [Critical checks](/private/tmp/jodaris-d3-alpha24.wisrWO/critical-review.md)
+
 ## Changes
 
 - General advice and plans use the skill page and project evidence. Company defaults live on the skill pages. Check project instructions or the user's workspace configuration for graph approval. Open `integrations.md` if approval or graph choice is unclear. Provider ownership and behavior preservation still require their applicable references.

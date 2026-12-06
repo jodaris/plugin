@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.25 — 2026-12-07
+
+- Require fresh checks on every exact submission candidate and reject local receipts or cached results that replace validation.
+- Include graph directories in the first bounded discovery step and use approval already available in session context. Keep absence claims within inspected paths and patterns, and bound Graphify manifest and report reads as well as graph JSON.
+- Run feasible source contrast and interaction checks when rendering is unavailable. Record the stopped alpha.24 Claude Code D-3 run.
+- Record the first alpha.25 targeted check and the graph discovery follow-up.
+
 ## 0.1.0-alpha.24 — 2026-12-06
 
 - Answer general advice from the skill page, put company defaults on each skill page and keep unsuccessful searches unconfirmed.
