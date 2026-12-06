@@ -33,7 +33,7 @@ const grants = caseGrants(caseName, prompt);
 const args = [
   'plugin', 'eval', suite, '--case', caseName,
   '--ablation', options.activation ? 'none' : 'with-without', '--runs', options.runs, '--concurrency', '1',
-  '--model', 'claude-opus-5-5', '--judge-model', 'claude-haiku-5-5',
+  '--model', 'claude-opus-5-5', '--judge-model', 'claude-sonnet-5-5',
   '--trust-plugin', '--scaffold', '--no-publish', '--keep-temp', '--output-dir', output,
   ...(grants.length ? ['--allow-tools', ...grants] : []),
 ];

@@ -2,7 +2,7 @@
 
 ## Selected design provider
 
-When unslop, Hallmark or another selected provider leads polish or redesign, leave direction, generic-UI audits and styling to that provider. Unless project policy overrides the checks, make the [preservation record](#preserve-behavior) before edits. Afterwards, compare behavior and check the changed UI against the [WCAG 2.2 AA company default](baseline.md). Report failures to the user. Route fixes through the provider or get user approval to make them. If the provider is unavailable, report it and pause before editing.
+When unslop, Hallmark or another selected provider leads polish or redesign, leave direction, generic-UI audits and styling to that provider. Follow the [design workflow](../SKILL.md#design-workflow) for pre-edit checks. Afterwards, compare behavior where a record was required and check the changed UI against the applicable accessibility target. Report failures to the user. Route fixes through the provider or get user approval to make them. If the provider is unavailable, report it and pause before editing.
 
 ## JODARIS-led work
 
@@ -17,7 +17,7 @@ Inspect the screen, project rules and working flows before choosing a mode. Star
 
 ## Preserve behavior
 
-Before editing an existing screen, record each link and destination, form field and accessible label, submit or event handler and outcome, route, heading, and accessible name for interactive controls. Record the relevant starting state and expected result. Check the existing UI or source to establish what works and which defects already exist. Record any removals the user requested.
+Include each link and destination, form field and accessible label, submit or event handler and outcome, route, heading, and accessible name for interactive controls. Record the starting states, expected results, known defects and requested removals. Check the existing UI or source to establish the baseline.
 
 Afterwards, compare the record item by item against the changed screen. Exercise destinations, routes, labelled controls, form validation and submission, and event outcomes where applicable. Preserve the features and section order within the agreed scope. Account for each item as working, removed on request, or a Required failure. Report any comparison that could only be done in source and any outcome that remains unverified.
 
@@ -29,4 +29,4 @@ In the copy pass, flag claims that need a source. Sample content should fit the 
 
 ## Report the result
 
-State the mode, findings and locations, what changed, retained exceptions and their reasons, and any larger suggestions within the mode's limits. Include the preservation comparison and the checks actually performed. Put unresolved Required failures and unverified flows where the user can see them.
+State the mode, findings and locations, what changed, retained exceptions and their reasons, and any larger suggestions within the mode's limits. Include the preservation comparison when a record was required and the checks actually performed. Put unresolved Required failures and unverified flows where the user can see them.

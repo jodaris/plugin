@@ -15,7 +15,7 @@ The host decides how global and repository instruction files apply. Use the decl
 | Task process and tiers | `jodaris-main` | That framework sequences the work; JODARIS adds stack and domain standards only |
 | Behavior rules | `jodaris-main` | Kept where they do not conflict |
 | Visual direction and critique | `jodaris-design` | The selected provider directs and critiques |
-| Generic UI audit and redesign | `jodaris-design` | The selected provider sets direction, audits for generic-UI tells and owns styling. Unless project policy overrides the checks, JODARIS records behavior before the provider edits, compares it afterwards and checks the changed UI against the WCAG 2.2 AA company default. Report failures to the user. Route fixes through the selected provider or obtain user approval for JODARIS to fix them. |
+| Generic UI audit and redesign | `jodaris-design` | The selected provider sets direction, audits for generic-UI tells and owns styling. Use `jodaris-design` for selected-provider verification and routing fixes. |
 | Design-system generation | Existing tokens or DESIGN.md first, then `jodaris-design` | The selected generator proposes; the project's system still wins |
 | Component APIs and registry | Local components, then official component docs | Official component tooling, when configured |
 | Accessibility checks | Project tests, via `jodaris-design` guidance | The project's accessibility setup |

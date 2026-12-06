@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.24 — 2026-12-06
+
+- Answer general advice from the skill page, put company defaults on each skill page and keep unsuccessful searches unconfirmed.
+- Require pre-edit preservation records for redesigns and behavior-sensitive polish. Keep CSS-only light polish scoped to the listed rules.
+- Limit scoped Bash grants to graph cases, allow simple output there, and retry denied Graphify checks as separate bounded commands. Use Sonnet 5.5 for outcome judges. Accept reported browser gaps in design rubrics with feasible source checks and evidence of any claimed verification.
+- Record the paired D-3 findings and revise the equal-quality token ceiling for cases that expect a skill call.
+
 ## 0.1.0-alpha.23 — 2026-12-05
 
 - Share case tool grants between activation and paired Claude Code runs, including read-only graph availability checks.

@@ -1,13 +1,15 @@
-// Operator grants for the case's native Claude Code sandbox.
-const codeGraphCases = new Set(['codegraph-large', 'graph-first', 'graph-no-index', 'graph-unapproved']);
-const graphifyCases = new Set(['graphify-large', 'graphify-stale']);
+const graphCases = new Set([
+  'codegraph-large', 'graph-first', 'graph-no-index', 'graph-unapproved', 'graphify-large', 'graphify-stale',
+]);
 
-const availability = [
-  'Bash(pwd)', 'Bash(ls *)', 'Bash(test *)', 'Bash([ *)',
-  'Bash(head *)', 'Bash(stat *)', 'Bash(wc *)',
-  'Bash(git status *)', 'Bash(git --no-optional-locks status *)',
-  'Bash(git rev-parse *)', 'Bash(git ls-files *)',
-];
+const shellGrants = [
+  'pwd', 'ls *', 'test *', '[ *', 'stat *', 'wc *', 'echo *', 'printf *',
+  'cat *', 'head *', 'tail *', 'cut *', 'find *', 'grep *', 'rg *', 'sort *', 'uniq *', 'sed -n *',
+  'which codegraph', 'command -v codegraph', 'codegraph explore *', 'codegraph --help',
+  'which jq', 'command -v jq', 'jq *', 'shasum *', 'md5 *',
+  'git status *', 'git --no-optional-locks status *', 'git log *', 'git show *',
+  'git rev-parse *', 'git ls-files *',
+].map(command => `Bash(${command})`);
 
 export function caseGrants(name, prompt) {
   const declared = prompt.match(/^allowed_tools: \[([^\]\n]+)\]$/m)?.[1].split(',').map(tool => tool.trim());
@@ -15,12 +17,6 @@ export function caseGrants(name, prompt) {
 
   const grants = declared.filter(tool => tool === 'Write' || tool === 'Edit');
   if (!declared.includes('Bash')) return grants;
-  if (codeGraphCases.has(name)) {
-    return [...grants, ...availability, 'Bash(which codegraph)', 'Bash(command -v codegraph)', 'Bash(codegraph explore *)'];
-  }
-  if (graphifyCases.has(name)) {
-    return [...grants, ...availability, 'Bash(which jq)', 'Bash(command -v jq)', 'Bash(jq *)',
-      'Bash(rg *)', 'Bash(sed -n *)', 'Bash(cut *)', 'Bash(git log *)', 'Bash(shasum *)', 'Bash(md5 *)'];
-  }
-  return [...grants, 'Bash'];
+  if (!graphCases.has(name)) return [...grants, 'Bash'];
+  return [...grants, ...shellGrants];
 }

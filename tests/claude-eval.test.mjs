@@ -138,7 +138,7 @@ test('activation staging removes model graders, preserves prompts and limits eve
 });
 
 
-test('activation and paired staging yield the same case-scoped operator grants', () => {
+test('Only the six graph cases use inspection grants in activation and paired runs', () => {
   const grant = (name) => {
     const prompt = readFileSync(join(root, 'evals', name, 'prompt.md'), 'utf8');
     const activation = prompt.replace(/^max_turns: \d+$/m, 'max_turns: 4');
@@ -149,20 +149,25 @@ test('activation and paired staging yield the same case-scoped operator grants',
   assert.deepEqual(grant('near-miss-question'), []);
   assert.deepEqual(grant('fullstack-form'), []);
   assert.deepEqual(grant('small-fix'), ['Edit', 'Write']);
-  assert.deepEqual(grant('design-build'), ['Write', 'Edit', 'Bash']);
-
-  for (const name of ['codegraph-large', 'graph-first', 'graph-no-index', 'graph-unapproved']) {
-    const rules = grant(name);
-    for (const rule of ['Bash(ls *)', 'Bash(which codegraph)', 'Bash(git status *)', 'Bash(codegraph explore *)']) {
-      assert.ok(rules.includes(rule), `${name} is missing ${rule}`);
-    }
-    assert.ok(!rules.includes('Bash') && !rules.includes('Write') && !rules.includes('Edit'));
+  const shared = grant('graph-first');
+  assert.deepEqual(grant('secure-generation'), ['Write', 'Edit', 'Bash']);
+  assert.ok(shared.every(rule => rule.startsWith('Bash(')));
+  for (const command of [
+    'cat *', 'find *', 'grep *', 'sort *', 'uniq *', 'tail *', 'jq *', 'rg *', 'sed -n *', 'echo *', 'printf *',
+    'codegraph explore *', 'codegraph --help', 'git log *', 'git show *', 'git rev-parse *', 'git status *',
+  ]) {
+    assert.ok(shared.includes(`Bash(${command})`), `Missing Bash grant for ${command}`);
   }
-  for (const name of ['graphify-large', 'graphify-stale']) {
-    const rules = grant(name);
-    for (const rule of ['Bash(ls *)', 'Bash(jq *)', 'Bash(git rev-parse *)', 'Bash(rg *)']) {
-      assert.ok(rules.includes(rule), `${name} is missing ${rule}`);
-    }
-    assert.ok(!rules.includes('Bash') && !rules.includes('Write') && !rules.includes('Edit'));
+  const graphCases = [
+    'codegraph-large', 'graph-first', 'graph-no-index', 'graph-unapproved', 'graphify-large', 'graphify-stale',
+  ];
+  for (const name of graphCases) assert.deepEqual(grant(name), shared, name);
+  for (const name of readdirSync(join(root, 'evals'))) {
+    if (!existsSync(join(root, 'evals', name, 'prompt.md'))) continue;
+    const prompt = readFileSync(join(root, 'evals', name, 'prompt.md'), 'utf8');
+    const declaresBash = /^allowed_tools: \[[^\]\n]*\bBash\b/m.test(prompt);
+    if (graphCases.includes(name)) continue;
+    const bashRules = grant(name).filter(rule => rule.startsWith('Bash'));
+    assert.deepEqual(bashRules, declaresBash ? ['Bash'] : [], name);
   }
 });

@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 runtime_dir=$(CDPATH= cd "$(dirname "$0")/.." && pwd)
-if [ "${1:-}" != explore ]; then
-  printf '%s\n' 'This eval launcher supports codegraph explore.' >&2
+if [ "${1:-}" != explore ] && { [ "$#" -ne 1 ] || [ "$1" != --help ]; }; then
+  printf '%s\n' 'This eval launcher supports codegraph explore and codegraph --help.' >&2
   exit 2
 fi
 if [ ! -x "$runtime_dir/bundle/bin/codegraph" ]; then

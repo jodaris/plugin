@@ -48,7 +48,7 @@ Keep company stack choices, branding, access requirements and release thresholds
 
 ## Prepare project graphs
 
-The [JODARIS company baseline](company-baseline.md) requires CodeGraph for every adopting company project. Graphify is recommended only for large repositories where package, service or documentation relationships justify a second graph. A human reviewer approves revisions, allowed query routes, and privacy settings before the team provisions them. [Behavior review](graph-tool-review-2026-12-05.md)
+Adopting projects require a maintained CodeGraph index. Recommend Graphify only for large repositories where package, service or documentation relationships justify a second graph. A human reviewer approves revisions, allowed query routes, and privacy settings before the team provisions them. [Company baseline](company-baseline.md) · [Engineering defaults](../skills/jodaris-main/SKILL.md#company-defaults) · [Behavior review](graph-tool-review-2026-12-05.md)
 
 1. The project owner provisions the approved tools through the team's package workflow and reviews any optional hooks or agent integration separately. Record each version, approved route and graph root in the project instructions. For CodeGraph MCP, confirm the scope of background synchronization. For Graphify, record the corpus root and preferred output root.
 2. The owner creates the CodeGraph index in the intended checkout. The reviewed CLI exposes `codegraph init --local-only` for an operator-run local index. Check `.codegraph/codegraph.db` and verify a known caller with an approved query.
