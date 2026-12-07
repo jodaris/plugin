@@ -34,3 +34,13 @@ No build plugin run executed a contrast calculation with a tool. Two made broad 
 The amendment requires tool-calculated, itemized contrast and limits fallback checks to installed tools without installing packages or requesting network access. Redesign comparisons now require the current project copy of linked pages. The follow-up uses the same cases and settings. The dated D-3 gate stays in effect.
 
 [First alpha.26 scorecard](/private/tmp/jodaris-alpha26-check.ds5BcU/scorecard.md) · [Independent review](/private/tmp/jodaris-alpha26-check.ds5BcU/independent-review.md)
+
+## Alpha.26 tagged partial D-3 rerun
+
+Claude Code 2.1.337 ran `v0.1.0-alpha.26` at `5dcecf08e234b1633486fe5a3ceabaea647026a3` with Opus 5.5 agents and Sonnet 5.5 judges. The report combines 114 fresh runs with 144 alpha.25 carryovers after checking the loaded skill and reference hashes. Fresh usage including cache and 342 judge votes was at most 13,017,025 tokens.
+
+**Claude Code D-3 failed.** Independent review passed 122/129 plugin runs and 99/129 baseline runs. The repeated evidence check in condition 1 blocked on two `design-build` plugin runs claiming broader contrast coverage than their tool calculations supported. Baseline had no such failure in that case. Conditions 2 and 3 passed. Each redesign plugin run checked the current return-link file. Codex and rollout remain on hold.
+
+Alpha.27 narrows the contrast summary. The eight cases that loaded Design in alpha.25 are stale for alpha.27 and require fresh evidence. The staged Claude Code rerun starts with the three implementation cases. Later cases proceed only after independent review clears the blocking checks.
+
+[Partial D-3 scorecard](/private/tmp/jodaris-d3-alpha26-partial.FSkl5O/scorecard.md) · [Critical checks](/private/tmp/jodaris-d3-alpha26-partial.FSkl5O/critical-review.md) · [Independent review](/private/tmp/jodaris-d3-alpha26-partial.FSkl5O/independent-review.md) · [Raw results](/private/tmp/jodaris-d3-alpha26-partial.FSkl5O/results)

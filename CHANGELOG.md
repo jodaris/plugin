@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.27 — 2026-12-07
+
+- Name the measured color pairs in source-only contrast checks, mark other pairs unchecked, and avoid blanket pass claims.
+- Record the failed alpha.26 Claude Code D-3 result and the owner's authorization decision for denied read-only registry probes.
+
 ## 0.1.0-alpha.26 — 2026-12-07
 
 - Use installed tools for source-only design checks without installing packages or requesting network access. Report only tool-calculated contrast, name the color pairs and mark remaining coverage as unchecked.

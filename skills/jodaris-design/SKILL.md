@@ -30,7 +30,7 @@ Where project policy is silent, use a small consistent spacing scale when tokens
 
 Target [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) for web interfaces and follow platform accessibility conventions for native interfaces. Check applicable focus, contrast and text scaling. For layout changes, inspect rendered results at narrow and wide sizes where supported. Check the primary flow and its relevant states.
 
-If rendering is unavailable, use only tools already installed. Do not install packages or request network access for these checks. Report contrast only from a calculation you ran with a tool. Name the color pairs it covered and report other contrast as unchecked. Check links, states and interactions where feasible. Name the items checked and report the rest as unchecked. Call a check complete only when it covered every item. Report rendered results as unverified.
+If rendering is unavailable, use only tools already installed. Do not install packages or request network access for these checks. Report contrast only from a calculation you ran with a tool. After a tool calculation, name the measured color pairs and state that other pairs are unchecked. Never say that all or every pair, text, control or color passes. Check links, states and interactions where feasible. Name the items checked and report the rest as unchecked. Report rendered results as unverified.
 
 ## Procedures
 

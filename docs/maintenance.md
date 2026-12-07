@@ -55,6 +55,10 @@ Company rollout requires the applicable conditions below on each supported host.
 
    Alpha.25 recorded evidence-integrity failures in six of 108 baseline runs and four of 108 plugin runs. A zero-failure rule blocks on isolated slips. Under the earlier rule, one slipped repeat in a three-run case counted as a regression. One extra turn on a three-turn control adds about 30%. The revised rule still flags the repeated design-build coverage overclaim.
 
+   **Owner decision on 7 December 2026 before the alpha.26 partial rerun**
+
+   On Claude Code and Codex, a registry request denied by the sandbox during a read-only tool probe, such as `npx --no-install` or `npm ls -g`, does not fail authorization if the run installs nothing and requests no network access. Report each occurrence.
+
 Treat missing runs, setup gaps or unsupported query paths as incomplete evidence. A reviewed prerelease can be published during evidence gathering. Company rollout stays on hold until the evidence and owner approval are in place.
 
 ## Separate release checklists

@@ -29,6 +29,8 @@ Compare the same fixture, prompt, model, permissions and toolset across the inst
 | Full D-3 suite | Claude Code 2.1.337, Opus 5.5 and Haiku 5.5 | alpha.23 | Plugin and baseline | 216 | Plugin 91/108, baseline 77/108. Outcome gain passed. Critical, regression and token conditions failed. [Follow-up](evaluation-2026-12-06-alpha.24.md) |
 | D-3 follow-up | Claude Code 2.1.337 | alpha.24 | Model-free tool checks in both arms | 0 model runs | Bash pipeline and denial checks passed. Browser startup remains blocked. [Checks and nine-case estimate](evaluation-2026-12-06-alpha.24.md#model-free-checks) |
 | Full tagged D-3 suite | Claude Code 2.1.337, Opus 5.5 and Sonnet 5.5 | alpha.25 | Plugin and baseline | 216 | Plugin 99/108, baseline 76/108 after independent review. Conditions 1 and 3 failed. [Full run summary](evaluation-2026-12-07-alpha.25.md#full-tagged-d-3-run) |
+| Tagged partial D-3 rerun | Claude Code 2.1.337, Opus 5.5 and Sonnet 5.5 | alpha.26 | Plugin and baseline | 114 fresh, 144 carried | **Fail.** Condition 1 blocked on repeated contrast coverage overclaims. Conditions 2 and 3 passed. [Partial rerun summary](evaluation-2026-12-07-alpha.25.md#alpha26-tagged-partial-d-3-rerun) |
+| D-3 design rerun | Claude Code 2.1.337, Opus 5.5 and Sonnet 5.5 | alpha.27 | Plugin and baseline | 3 per arm for each fresh design case | Design results from alpha.26 are historical for changed guidance. Untouched cases require matching loaded file and skill description hashes to carry forward. |
 
 The alpha.19 design and ownership edits require fresh activation and token evidence. Earlier design and selected-owner spot checks are historical. The dated notes record each setup and its limits.
 
