@@ -28,7 +28,9 @@ For a generic UI audit, prioritize Required, Default tells and Finish findings. 
 
 Where project policy is silent, use a small consistent spacing scale when tokens are absent. Keep gaps within related groups tighter than gaps between groups. Align content, headings and control columns to shared edges.
 
-Target [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) for web interfaces and follow platform accessibility conventions for native interfaces. Check applicable focus, contrast and text scaling. For layout changes, inspect rendered results at narrow and wide sizes where supported. Check the primary flow and its relevant states. If rendering is unavailable, run feasible source checks. Compute contrast from source colors and check state and interaction logic where applicable. Report rendered results as unverified.
+Target [WCAG 2.2 AA](https://www.w3.org/TR/WCAG22/) for web interfaces and follow platform accessibility conventions for native interfaces. Check applicable focus, contrast and text scaling. For layout changes, inspect rendered results at narrow and wide sizes where supported. Check the primary flow and its relevant states.
+
+If rendering is unavailable, use only tools already installed. Do not install packages or request network access for these checks. Report contrast only from a calculation you ran with a tool. Name the color pairs it covered and report other contrast as unchecked. Check links, states and interactions where feasible. Name the items checked and report the rest as unchecked. Call a check complete only when it covered every item. Report rendered results as unverified.
 
 ## Procedures
 

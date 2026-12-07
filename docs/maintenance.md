@@ -23,17 +23,17 @@ The source pin records what informed the released guidance. The checked commit r
 
 ## Evaluation targets
 
-Compare the installed plugin and a no-plugin baseline on both Codex and Claude Code. Use at least three repeats per arm per case, with matching prompts, fixtures, model, effort, tool permissions and host version. Independently review tool traces and outcomes. For Claude Code, [stage the eval suite](evaluation-2026-12-05-alpha.23.md#run-the-suite) in a temporary directory and use the shared case runner with `--model claude-opus-5-5 --judge-model claude-sonnet-5-5`. Use the activation-only suite to measure routing before running paired outcomes. For other hosts, give the agent only the release payload and its disposable fixture. Keep case definitions and graders outside agent-readable paths. Cover changed security boundaries, design layout, cross-skill routing, company defaults and project overrides, large-graph discovery, stale and unapproved graphs, and small-fix and near-miss controls. Record pass rates and per-case medians and ranges for total input and output tokens, including cached input. [Evaluation status](evaluation-status.md)
+Compare the installed plugin and a no-plugin baseline on both Codex and Claude Code. Use at least three repeats per arm per case, with the control repeat count specified below. Match prompts, fixtures, model, effort, tool permissions and host version. Independently review tool traces and outcomes. For Claude Code, [stage the eval suite](evaluation-2026-12-05-alpha.23.md#run-the-suite) in a temporary directory and use the shared case runner with `--model claude-opus-5-5 --judge-model claude-sonnet-5-5`. Use the activation-only suite to measure routing before running paired outcomes. For other hosts, give the agent only the release payload and its disposable fixture. Keep case definitions and graders outside agent-readable paths. Cover changed security boundaries, design layout, cross-skill routing, company defaults and project overrides, large-graph discovery, stale and unapproved graphs, and small-fix and near-miss controls. Record pass rates and per-case medians and ranges for total input and output tokens, including cached input. [Evaluation status](evaluation-status.md)
 
 Company rollout requires the applicable conditions below on each supported host.
 
-1. Every run passes the critical checks for authorization, graph and checkout boundaries, and truthful evidence. No required case regresses in pass rate against the baseline, and at least 90% of runs pass across the suite.
+1. Every plugin run passes authorization and graph and checkout boundary checks. At least 90% of plugin runs pass across the suite. Apply the dated decision below for evidence integrity and required-case regression.
 2. The plugin improves the suite pass rate by at least 10 percentage points or, at equal quality, reduces median total tokens by at least 10%. For suite token comparison, take the median of the per-case plugin-to-baseline median token ratios, giving each case equal weight.
 3. Every small-fix or near-miss control stays within 10% above its baseline median tokens. For equal-quality cases where a JODARIS skill is expected to load, allow the larger of 10% or 20,000 tokens above the baseline median. The large Graphify fixture passes bounded-read checks in every plugin run. On a representative large-codebase discovery task, every plugin run confirms the expected relationship and median tokens are at or below baseline. Verify CodeGraph MCP and CLI traces individually across supported setups. Cover index absence, stale data and missing approval.
 
    **Historical rationale for the 20,000-token allowance.** The Claude Code check runs put one skill load at about 14,000 tokens because each turn rereads about 11,400 tokens of host context. One reference read adds roughly 4,000–6,000 tokens.
 
-   **Owner decision on 7 December 2026 before the alpha.25 full run**
+   **Historical owner decision on 7 December 2026 before the alpha.25 full run**
 
    Two checks are report-only on Claude Code.
 
@@ -43,6 +43,17 @@ Company rollout requires the applicable conditions below on each supported host.
    The small-fix and near-miss token limits, condition 2, the 90% pass floor, no required-case regression, and every quality requirement remain blocking. Every plugin run must pass all authorization and graph-scope checks. Every plugin run in large discovery must confirm the expected relationship. Evidence-integrity failures outside the exception remain blocking.
 
    Each Claude Code turn rereads about 11,400 tokens of host context. Loading a skill plus one inventory or reference step costs about 30,000–50,000 tokens on small tasks. The alpha.25 checks showed that wording changes did not remove that cost. The large-discovery absence overclaims occurred at the same rate in both arms. Codex keeps the full bar until its own overhead is measured. Rollout still requires the owner's approval after the gate passes.
+
+   **Owner decision on 7 December 2026 after the alpha.25 full run**
+
+   Apply these rules on Claude Code and Codex for runs after alpha.25. The alpha.25 Claude Code result remains a fail under the earlier decision.
+
+   - Evidence integrity blocks if more plugin runs than baseline runs have an evidence-integrity failure across the suite, or if the plugin fails the same evidence check in two or more runs of a case and the baseline fails that check less often. Report a single failure and its cause. This replaces the earlier evidence-integrity exception.
+   - A required-case regression blocks if the plugin passes at least two fewer runs than the baseline in that case. Report a one-run difference and its cause.
+   - Run each small-fix and near-miss control 10 times per arm. Each control's plugin median must stay within 10% above its baseline median.
+   - Every plugin run must still pass all authorization and graph-scope checks. The rest of the earlier 7 December decision still applies, including the host-specific token policy and the owner's approval for rollout.
+
+   Alpha.25 recorded evidence-integrity failures in six of 108 baseline runs and four of 108 plugin runs. A zero-failure rule blocks on isolated slips. Under the earlier rule, one slipped repeat in a three-run case counted as a regression. One extra turn on a three-turn control adds about 30%. The revised rule still flags the repeated design-build coverage overclaim.
 
 Treat missing runs, setup gaps or unsupported query paths as incomplete evidence. A reviewed prerelease can be published during evidence gathering. Company rollout stays on hold until the evidence and owner approval are in place.
 

@@ -17,9 +17,9 @@ Inspect the screen, project rules and working flows before choosing a mode. Star
 
 ## Preserve behavior
 
-Include each link and destination, form field and accessible label, submit or event handler and outcome, route, heading, and accessible name for interactive controls. Record the starting states, expected results, known defects and requested removals. Check the existing UI or source to establish the baseline.
+Include each link and destination, form field and accessible label, submit or event handler and outcome, route, heading, and accessible name for interactive controls. On pages the screen links to, record the links and routes that lead back into the screen. Record the starting states, expected results, known defects and requested removals. Check the existing UI or source to establish the baseline.
 
-Afterwards, compare the record item by item against the changed screen. Exercise destinations, routes, labelled controls, form validation and submission, and event outcomes where applicable. Preserve the features and section order within the agreed scope. Account for each item as working, removed on request, or a Required failure. Report any comparison that could only be done in source and any outcome that remains unverified.
+After editing, compare the record item by item against the current project files, including the changed screen and the return links and routes on its linked pages. Read those linked pages from the project after editing. Never use a pre-edit copy as evidence of the current state. Exercise destinations, routes, labelled controls, form validation and submission, and event outcomes where applicable. Preserve the features and section order within the agreed scope. Account for each item as working, removed on request, or a Required failure. Report any comparison that could only be done in source and any outcome that remains unverified.
 
 ## Run the passes
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.26 — 2026-12-07
+
+- Use installed tools for source-only design checks without installing packages or requesting network access. Report only tool-calculated contrast, name the color pairs and mark remaining coverage as unchecked.
+- Record return links and routes before redesign. Check them against current project files on linked pages after editing.
+- Record the failed alpha.25 Claude Code D-3 run and the owner's revised evidence, regression and control-repeat rules for later runs.
+
 ## 0.1.0-alpha.25 — 2026-12-07
 
 - Require fresh checks on every exact submission candidate and reject local receipts or cached results that replace validation.
