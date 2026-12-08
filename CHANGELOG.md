@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.29 — 2026-12-08
+
+- Check for graph directories with a root listing that includes hidden entries or a direct path check.
+- Keep the alpha.28 graders and use the frozen 21-check evidence standard on both hosts. Record the alpha.28 survey and the evidence recurrence margin.
+
 ## 0.1.0-alpha.28 — 2026-12-08
 
 - Use your own challenge pass for Deep work. Security and the workflow ownership guidance require explicit user or project delegation requests before starting another agent and otherwise call for a distinct challenge pass with limited independence.

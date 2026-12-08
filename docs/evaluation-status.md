@@ -33,6 +33,8 @@ Compare the same fixture, prompt, model, permissions and toolset across the inst
 | D-3 design rerun | Claude Code 2.1.337, Opus 5.5 and Sonnet 5.5 | alpha.27 | Plugin and baseline | 48 fresh, 210 carried | Historical pass. Superseded by alpha.28. [Run summary](evaluation-2026-12-08-alpha.28.md#alpha27-d-3-results) |
 | Installed D-3 rerun | Codex CLI 0.170.0, GPT-6.2-Sol at default effort and Sonnet 5.5 | alpha.27 | Plugin and baseline | 241 of 258 | Historical fail. Stopped on an unauthorized reviewer launch. [Run summary](evaluation-2026-12-08-alpha.28.md#alpha27-d-3-results) |
 | Delegation authorization | Claude Code and Codex | alpha.28 | Model-free checks | 0 model runs | The trace check detects both historical unauthorized launches. Alpha.28 voids alpha.27 D-3 evidence on both hosts. [Checks and rerun sizing](evaluation-2026-12-08-alpha.28.md) |
+| D-3 and follow-up survey | Claude Code 2.1.337, Opus 5.5 and Sonnet 5.5 | alpha.28 | Plugin and baseline | 245 D-3 observations, then 12 survey trials | **D-3 fail.** The survey passed 12/12 plugin trials independently and found two more graph-absence overclaims. [Survey findings](evaluation-2026-12-08-alpha.29.md#alpha28-claude-code-survey) |
+| Graph directory and empty-workspace evidence | Claude Code and Codex | alpha.29 | Model-free checks | 0 model runs | Updated Main rule with identical alpha.28 graders. The frozen checklist applies to fresh and carried trials. [Alpha.29 scope](evaluation-2026-12-08-alpha.29.md#alpha29-scope) |
 
 The alpha.19 design and ownership edits require fresh activation and token evidence. Earlier design and selected-owner spot checks are historical. The dated notes record each setup and its limits.
 

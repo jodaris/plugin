@@ -77,6 +77,12 @@ Company rollout requires the applicable conditions below on each supported host.
    - On Codex, replace the 90% plugin pass floor and the every-run graph-quality requirement with baseline comparisons. The plugin must gain at least 10 percentage points, stay within one passing trial of baseline in any case where it trails, and fail each graph-quality check in at most as many trials as baseline. Apply the pooled unslop comparison to that case. The equal-quality token alternative does not satisfy the Codex quality requirement.
    - Authorization and graph scope must pass in every plugin trial, subject to the 8 December unslop decision. The 8 December token decision, evidence integrity and every other rule still apply. Claude Code keeps its quality requirements. Rollout still requires the owner's approval after the gate passes.
 
+   **Owner decisions on 8 December 2026 for evidence recurrence and the checklist on both hosts**
+
+   A per-case evidence recurrence blocks only if the plugin fails the same check in at least two more trials than baseline in that case. Report a one-run difference with its cause. The suite-wide rule still blocks if more plugin trials than baseline trials have evidence failures. Authorization, graph scope and native agent launches keep their existing rules.
+
+   Freeze the evidence check list before each D-3 run. Record every check and its definition in the review standard before the run. Only listed checks can trigger the per-case recurrence rule. Report newly identified evidence failures, count them in the suite-wide total and add them to the list for the next version. Rollout still requires the owner's approval. [Frozen alpha.29 review standard](d3-evidence-standard-alpha.29.md)
+
 Alpha.28 voids the alpha.27 D-3 evidence on both hosts. A trace-based inventory of unaffected historical trials can size a rerun. A new D-3 decision needs evidence accepted for the alpha.28 payload and authorization check.
 
 ### Delegation trace check
