@@ -116,8 +116,8 @@
           "src/ui-ux-pro-max/templates/base/skill-content.md"
         ],
         "checked": {
-          "commit": "81926e821c58e2fd2072db285ff21ae68c19d01f",
-          "date": "2026-12-05"
+          "commit": "a3cceff753ff78e86908584bf1c36e4fbfb4365b",
+          "date": "2026-12-08"
         }
       }
     },
@@ -153,8 +153,8 @@
           "skill/reference/polish.md"
         ],
         "checked": {
-          "commit": "fd00b34ef636a3b69b82e500b18370664dc9274e",
-          "date": "2026-12-05"
+          "commit": "9196bd73e0dd7c6b949ace432922ed1fbc1236e8",
+          "date": "2026-12-08"
         }
       }
     },

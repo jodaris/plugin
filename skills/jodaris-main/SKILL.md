@@ -20,7 +20,7 @@ State consequential tier choices.
 
 - **Small.** Local fix without public-interface or security impact. Edit, check and report. Skip plan documents, worktrees, delegation and audits.
 - **Standard.** Feature or multi-file change. Plan briefly, test changed behavior and self-review.
-- **Deep.** Architecture, public API, migration, authentication, tenancy, secrets or deployment. Brief design, stages with rollback, focused security review and independent review when available.
+- **Deep.** Architecture, public API, migration, authentication, tenancy, secrets or deployment. Brief design, stages with rollback, focused security review and your own challenge pass.
 
 Deep adds authorized verification. Ask for consequential decisions or required permission.
 

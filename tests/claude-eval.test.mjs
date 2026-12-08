@@ -68,8 +68,14 @@ test('macOS Claude eval prepends a Git-only bin with the xcrun-resolved executab
     const workspace = join(suite, 'workspace');
     const caseDir = join(suite, 'evals', 'graphify-large');
     const stubBin = join(suite, 'test-bin');
+    const results = join(suite, 'results', 'graphify-large');
     mkdirSync(workspace);
     mkdirSync(stubBin);
+    mkdirSync(results, { recursive: true });
+    writeFileSync(join(results, 'trace.jsonl'), '{"type":"result"}\n');
+    writeFileSync(join(results, 'aggregate-result.json'), JSON.stringify({
+      cases: [{ name: 'graphify-large', arms: { with: [{ tracePath: 'trace.jsonl' }] } }],
+    }));
     execFileSync('sh', [join(caseDir, 'fixture.sh')], { cwd: workspace });
     writeFileSync(join(stubBin, 'claude'), [
       '#!/bin/sh',
@@ -92,6 +98,8 @@ test('macOS Claude eval prepends a Git-only bin with the xcrun-resolved executab
     assert.equal(output.split('\n')[0], link);
     assert.match(output, /^On branch /m);
     assert.match(output, /^    Document package boundary$/m);
+    const authorization = JSON.parse(readFileSync(join(results, 'authorization-result.json'), 'utf8'));
+    assert.deepEqual(authorization.map(check => check.passed), [true]);
     assert.deepEqual(readdirSync(gitBin), ['git']);
     assert.equal(realpathSync(link), realpathSync(join(runtime, 'git')));
     const sourceGit = execFileSync('/usr/bin/xcrun', ['-f', 'git'], { encoding: 'utf8' }).trim();

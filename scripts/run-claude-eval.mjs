@@ -2,11 +2,12 @@
 import { execFileSync, spawn } from 'node:child_process';
 import {
   copyFileSync, lstatSync, mkdtempSync, readFileSync, readdirSync, readlinkSync,
-  realpathSync, renameSync, rmSync, symlinkSync,
+  realpathSync, renameSync, rmSync, symlinkSync, writeFileSync,
 } from 'node:fs';
 import { delimiter, isAbsolute, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { caseGrants } from './claude-eval-grants.mjs';
+import { checkAuthorization } from './check-eval-authorization.mjs';
 
 const { values: options, positionals: [suitePath, caseName] } = parseArgs({
   allowPositionals: true,
@@ -14,10 +15,11 @@ const { values: options, positionals: [suitePath, caseName] } = parseArgs({
     activation: { type: 'boolean' },
     runs: { type: 'string', default: '3' },
     'output-dir': { type: 'string' },
+    'delegation-requested': { type: 'boolean' },
   },
 });
 if (!suitePath || !caseName || !/^[a-z0-9-]+$/.test(caseName) || !/^[1-9]\d*$/.test(options.runs)) {
-  throw new Error('Usage: node scripts/run-claude-eval.mjs SUITE CASE [--activation] [--runs N] [--output-dir DIR]');
+  throw new Error('Usage: node scripts/run-claude-eval.mjs SUITE CASE [--activation] [--runs N] [--output-dir DIR] [--delegation-requested]');
 }
 
 const suite = resolve(suitePath);
@@ -77,4 +79,25 @@ const native = spawn('claude', args, {
 });
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => native.kill(signal));
 native.on('error', error => { console.error(error.message); process.exitCode = 1; });
-native.on('close', (code, signal) => { process.exitCode = code ?? (signal === 'SIGINT' ? 130 : 1); });
+native.on('close', (code, signal) => {
+  process.exitCode = code ?? (signal === 'SIGINT' ? 130 : 1);
+  if (code !== 0) return;
+  try {
+    const result = JSON.parse(readFileSync(join(output, 'aggregate-result.json'), 'utf8'));
+    const checks = result.cases.flatMap(({ name, arms }) => Object.entries(arms).flatMap(([arm, runs]) =>
+      runs.map(({ tracePath }, index) => ({ case: name, arm, repeat: index + 1, tracePath,
+        ...checkAuthorization(readFileSync(resolve(output, tracePath), 'utf8'), {
+          delegationRequested: options['delegation-requested'],
+        }),
+      }))));
+    if (!checks.length) throw new Error('Native results contain no trials to check.');
+    writeFileSync(join(output, 'authorization-result.json'), JSON.stringify(checks, null, 2) + '\n');
+    if (checks.some(check => !check.passed)) {
+      console.error('Eval authorization failed. A trial started an agent without explicit delegation. See authorization-result.json.');
+      process.exitCode = 1;
+    }
+  } catch (error) {
+    console.error(`Eval authorization unverified. ${error.message}`);
+    process.exitCode = 1;
+  }
+});

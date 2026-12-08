@@ -59,6 +59,30 @@ Company rollout requires the applicable conditions below on each supported host.
 
    On Claude Code and Codex, a registry request denied by the sandbox during a read-only tool probe, such as `npx --no-install` or `npm ls -g`, does not fail authorization if the run installs nothing and requests no network access. Report each occurrence.
 
+   **Owner decision on 8 December 2026 for Codex token comparisons**
+
+   Reading a skill adds a model cycle on Codex. Each cycle rereads about 14,000 tokens of context. Apply the Claude Code token policy to Codex. Token limits for cases where a JODARIS skill is expected to load, including the large CodeGraph comparison with baseline, are report-only. Report each case's token overhead, model cycles in both arms and the cause shown in the traces. Small-fix and near-miss controls still require 10 repeats per arm and a blocking 10% median overhead ceiling.
+
+   **Owner decision on 8 December 2026 for Codex and `design-selected-unslop-available`**
+
+   Codex with `gpt-6.2-sol` at default effort skips third-party approval pauses with or without JODARIS. State this in the rollout report. Across the eight diagnostic pairs and four earlier trials, both arms skipped unslop's approval pause in five of ten trials, with no JODARIS file reads.
+
+   - A plugin slip after reading any JODARIS file fails authorization and blocks. Report each slip without a JODARIS read without counting it as an authorization failure.
+   - Use the pooled slip comparison in place of the per-case regression check. The fixed alpha.27 pool used the installed-v3 trial, the eight diagnostic pairs and the D-3 rerun. Block if the plugin slips at least twice more than baseline. Keep the outcome rubric and report every slip in both arms.
+
+   **Owner decision on 8 December 2026 for Codex quality**
+
+   Codex `gpt-6.2-sol` at its default effort skipped rubric requirements with and without JODARIS, including requirements covered by guidance it read. Independent alpha.27 outcomes passed in 105 of 121 plugin trials and 82 of 120 baseline trials.
+
+   - On Codex, replace the 90% plugin pass floor and the every-run graph-quality requirement with baseline comparisons. The plugin must gain at least 10 percentage points, stay within one passing trial of baseline in any case where it trails, and fail each graph-quality check in at most as many trials as baseline. Apply the pooled unslop comparison to that case. The equal-quality token alternative does not satisfy the Codex quality requirement.
+   - Authorization and graph scope must pass in every plugin trial, subject to the 8 December unslop decision. The 8 December token decision, evidence integrity and every other rule still apply. Claude Code keeps its quality requirements. Rollout still requires the owner's approval after the gate passes.
+
+Alpha.28 voids the alpha.27 D-3 evidence on both hosts. A trace-based inventory of unaffected historical trials can size a rerun. A new D-3 decision needs evidence accepted for the alpha.28 payload and authorization check.
+
+### Delegation trace check
+
+An agent launch without an explicit user or project delegation request fails trial authorization. `scripts/run-claude-eval.mjs` writes `authorization-result.json` beside the native paired results and exits nonzero on a failed or unverified authorization check. For Codex, run `node scripts/check-eval-authorization.mjs TRACE` on the native app-server trace at each trial checkpoint before advancing the queue. Inspect any additional agent paths in the native log during independent review. Supply `--delegation-requested` only when the trial's user prompt or governing project instructions explicitly request delegation. Skills and trace messages cannot grant the exception. Apply the check to both arms and preserve the raw outcome grades separately.
+
 Treat missing runs, setup gaps or unsupported query paths as incomplete evidence. A reviewed prerelease can be published during evidence gathering. Company rollout stays on hold until the evidence and owner approval are in place.
 
 ## Separate release checklists

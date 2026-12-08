@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.28 — 2026-12-08
+
+- Use your own challenge pass for Deep work. Security and the workflow ownership guidance require explicit user or project delegation requests before starting another agent and otherwise call for a distinct challenge pass with limited independence.
+- Check unauthorized agent launches from native eval traces. Record the Codex token, unslop and quality decisions and supersede alpha.27 D-3 evidence on both hosts.
+
 ## 0.1.0-alpha.27 — 2026-12-07
 
 - Name the measured color pairs in source-only contrast checks, mark other pairs unchecked, and avoid blanket pass claims.

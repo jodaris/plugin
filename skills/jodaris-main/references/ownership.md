@@ -23,4 +23,4 @@ The host decides how global and repository instruction files apply. Use the decl
 | Deterministic scanning | Project CI configuration | Project CI configuration |
 | Deployment enforcement | Project CI | Project CI; a skill or local reminder is never a deployment gate |
 
-Complementary responsibilities may coexist inside a domain, for example design direction, component APIs and accessibility testing. Run one model-assisted security reviewer by default.
+Complementary responsibilities may coexist inside a domain, for example design direction, component APIs and accessibility testing. Selecting a provider sets the workflow. Start another agent only when the user or project explicitly requests delegation. Otherwise, run any independent review as your own distinct challenge pass and report limited independence. Do not fabricate a second reviewer.
