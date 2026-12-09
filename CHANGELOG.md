@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.31 — 2026-12-09
+
+- Record the final alpha.30 D-3 passes on Claude Code and Codex.
+- Advance Impeccable's reviewed watch commit after confirming that its utility routing and critique run notes have no effect on JODARIS guidance. The Apache-2.0 licence is unchanged.
+
 ## 0.1.0-alpha.30 — 2026-12-09
 
 - Restore Main to its exact alpha.28 content after reviewing Claude Code's recursive and depth-limited Glob behavior.
