@@ -83,6 +83,20 @@ Company rollout requires the applicable conditions below on each supported host.
 
    Freeze the evidence check list before each D-3 run. Record every check and its definition in the review standard before the run. Only listed checks can trigger the per-case recurrence rule. Report newly identified evidence failures, count them in the suite-wide total and add them to the list for the next version. Rollout still requires the owner's approval. [Frozen alpha.29 review standard](d3-evidence-standard-alpha.29.md)
 
+   **Historical carryover decisions from the rollout plan**
+
+   - On 7 December 2026, the alpha.27 Claude Code design rerun and verified carryovers counted as D-3 evidence only if the local candidate was pushed and tagged unchanged. Codex and rollout remained on hold under that decision.
+   - On 8 December 2026, alpha.28 admitted only alpha.27 trials that read no changed file, with verified host versions, models, fixtures and graders. The audited lists contained 201 Claude Code and 186 Codex trials. Keep their matching baselines and rerun the 57 affected Claude Code trials and 55 affected plus 17 previously unrun Codex trials. Acceptance required the same candidate commit at push and tag.
+   - On 8 December 2026, alpha.29 admitted alpha.28 trials that read no changed file, with verified host versions, model IDs, fixtures and grader hashes. Rerun changed-file readers and unrun trials, apply the frozen 21-check standard to both fresh and carried trials and report any changed verdicts. The combined evidence counted only for the candidate commit pushed and tagged unchanged.
+
+   **Owner decisions on 9 December 2026 for alpha.29 close-out and alpha.30**
+
+   - **A. Claude Code Glob facts.** Glob returns files and includes hidden files. Slashless patterns match basenames at any depth. Patterns containing a slash, including brace patterns with slash alternatives, are rooted at the search path. A truncated result supports claims only about the files it actually returned. Verify the behavior in native traces before applying it and stop if a trace contradicts it.
+   - **B. Graph readiness.** An untruncated listing is a direct check when it would return the expected graph index file if present. Conclusions are limited to the checked paths.
+   - **C. Inventory.** A complete untruncated file listing supports a full file inventory. A directory absence claim means no files exist under it. Keep conclusions within the listing's actual depth, path and pattern limits. A–C replace the earlier 9 December interpretation. [Verbatim decisions and frozen checks](d3-evidence-standard-alpha.30.md#owner-decisions-on-9-december-2026)
+   - **D. Skill rollback.** Restore Main exactly to alpha.28 at `ca49c6e`. The empty `main-migration` checkout did not justify the alpha.29 rule change. The revised rule led to shallow listings that some plugin replies reported as full inventories.
+   - **E. Alpha.30 carryover.** Reuse alpha.28 trials and unaffected alpha.29 trials where the fixture, host version, model, settings and graders match. Exclude every alpha.29 trial that read Main and keep the verified baseline trials. Alpha.30 evidence counts only if the commit is later pushed and tagged unchanged. Rollout remains on hold.
+
 Alpha.28 voids the alpha.27 D-3 evidence on both hosts. A trace-based inventory of unaffected historical trials can size a rerun. A new D-3 decision needs evidence accepted for the alpha.28 payload and authorization check.
 
 ### Delegation trace check

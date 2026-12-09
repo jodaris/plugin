@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.30 — 2026-12-09
+
+- Restore Main to its exact alpha.28 content after reviewing Claude Code's recursive and depth-limited Glob behavior.
+- Keep the frozen 21 evidence checks and record the owner's graph-readiness, fixture-inventory and carryover decisions. Close out alpha.29 as unreleasable.
+
 ## 0.1.0-alpha.29 — 2026-12-08
 
 - Check for graph directories with a root listing that includes hidden entries or a direct path check.
